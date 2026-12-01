@@ -129,27 +129,7 @@ To isolate software preprocessing bottlenecks, quantization sensitivity, frame-b
 - **Vectorized Receiver Preprocessing (`python/baseband_runtime_optimized.py`)**: Replaced scalar causal AGC loops with `O(N)` running-sum power tracking (`134×` speedup), switched matched SRRC filtering + `/4` decimation to `scipy.signal.upfirdn` (`2.16×` speedup), and used zero-copy strided `48-D` feature windows—accelerating full single-core raw-I/Q to decision throughput from `0.023 Msym/s` to **`0.742 Msym/s`** with exact `0` decision drift.
 - **Dynamic INT8 ONNX Validation (`python/quantize_and_validate_int8.py`)**: Quantizing `LSTM` + `MatMul` weights to dynamic `QUInt8`/`QInt8` shrank `.onnx` size by **`72.9–75.5%`** while holding worst-case SER shift to **`|ΔSER| ≤ 4.34e-4`** (`max` decision diff `0.477%`).
 - **Fixed-Rate Stream-Drop Matrix (`python/benchmark_baseband_stream_drop.py`)**: Driving the full receiver pipeline at fixed arrival rates confirmed stable queuing at `0.50 Msym/s` (`0.08%` drop) and `0.742 Msym/s` (`2.09%` drop), vs. `66.35–67.27%` frame drop at `1.92 Msym/s` regardless of ring-buffer depth (`4`, `16`, or `64` slots).
-- **Arbitrary Frame Adapter & LSTM Cold-Start Window (`python/fixed_sequence_adapter.py`)**: Chunking `16,200`-symbol DVB-S2 frames into stateless `510`-symbol ONNX blocks incurs zero boundary loss beyond the initial `~5–8` symbol recurrent warm-up transient quantified in `fig09_frame_position_ser.png`.
-
-<p align="center">
-  <img src="docs/figures/host_studies/fig01_cross_runtime_consistency.png" alt="Cross-Runtime Numerical Consistency" width="100%">
-</p>
-
-<p align="center">
-  <img src="docs/figures/host_studies/fig04_int8_functional_validation.png" alt="Dynamic INT8 ONNX Functional Validation" width="100%">
-</p>
-
-<p align="center">
-  <img src="docs/figures/host_studies/fig05_stream_drop_matrix.png" alt="Sustained Fixed-Rate Stream Drop Matrix" width="100%">
-</p>
-
-<p align="center">
-  <img src="docs/figures/host_studies/fig03_variable_rate_and_frame_adapter.png" alt="Variable Symbol Rate and DVB-S2 Short-Frame Chunk Adapter" width="100%">
-</p>
-
-<p align="center">
-  <img src="docs/figures/host_studies/fig09_frame_position_ser.png" alt="Intra-Frame Symbol Position SER and LSTM Cold-Start Transient" width="100%">
-</p>
+- **Arbitrary Frame Adapter & LSTM Cold-Start Window (`python/fixed_sequence_adapter.py`)**: Chunking `16,200`-symbol DVB-S2 frames into stateless `510`-symbol ONNX blocks incurs zero boundary loss beyond the initial `~5–8` symbol recurrent warm-up transient quantified in [`evidence/frame_position_study/cold_start_summary.csv`](evidence/frame_position_study/cold_start_summary.csv).
 
 ---
 
