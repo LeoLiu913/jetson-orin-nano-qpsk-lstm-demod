@@ -5,7 +5,6 @@ Edge deployment, vectorized complex-baseband preprocessing, ONNX Runtime / Tenso
 > **Related Publication & Hardware Track**
 > - **Published Paper (*Advances in Space Research*, 2026)**: G.-L. Liu, C.-Y. Shih, and C. Y. Lin, *"End-to-End Deep Learning Quadrature Phase Shift Keying Demodulation with Channel and Receiver Impairments,"* *Advances in Space Research*, vol. 78, no. 4, pp. 3655–3672, 2026. [[DOI: 10.1016/j.asr.2026.05.094](https://doi.org/10.1016/j.asr.2026.05.094)] [[ScienceDirect](https://www.sciencedirect.com/science/article/pii/S0273117726007659)]
 > - **Companion FPGA RTL Accelerator**: [`LeoLiu913/folded-cifg-lstm-fpga-rtl`](https://github.com/LeoLiu913/folded-cifg-lstm-fpga-rtl) — Custom SystemVerilog folded CIFG-LSTM receiver (`H=20`, `II = 104` cycles @ `100 MHz`, `0.9615 Mvec/s`) on Xilinx Zynq-7020 ZedBoard, motivated directly by the single-stream (`B=1`) recurrent launch bottleneck quantified on Jetson Orin Nano in this repository.
-> - **Repository Asset Policy**: Pretrained `.onnx` model weights and binary `.h5`/`.mat` waveform captures are intentionally omitted from this public release. All runtime, synchronization, TensorRT/ONNX benchmarking, INT8 validation, and plotting tools are standalone, and full hardware telemetry (`JSON`, `CSV`, `tegrastats.log`) is archived under [`evidence/`](evidence/).
 
 ---
 
