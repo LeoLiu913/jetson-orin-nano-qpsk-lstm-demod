@@ -1,0 +1,26 @@
+# Byte-compiled / caches
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv*/
+venv/
+
+# Model weights, TensorRT engines, and binary signal datasets (excluded from public repo)
+*.onnx
+*.pt
+*.pth
+*.engine
+*.trt
+*.plan
+trt_cache/
+*.mat
+*.h5
+*.hdf5
+*.npz
+*.npy
+
+# Documents & OS artifacts
+*.pdf
+*.pptx
+.DS_Store
+Thumbs.db

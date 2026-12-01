@@ -1,0 +1,343 @@
+{
+  "schema_version": 1,
+  "host": {
+    "platform": "Linux-6.8.12-1021-tegra-aarch64-with-glibc2.39",
+    "machine": "aarch64",
+    "python": "3.12.3 (main, Jun 19 2026, 12:46:00) [GCC 13.3.0]",
+    "onnxruntime": "1.24.0",
+    "available_providers": [
+      "TensorrtExecutionProvider",
+      "CUDAExecutionProvider",
+      "CPUExecutionProvider"
+    ]
+  },
+  "requested_providers": [
+    "CPUExecutionProvider",
+    "CUDAExecutionProvider",
+    "TensorrtExecutionProvider"
+  ],
+  "warmup": 50,
+  "iterations": 500,
+  "results": [
+    {
+      "model": "passband_fs10k_h32",
+      "domain": "real_passband",
+      "requested_provider": "CPUExecutionProvider",
+      "provider_chain": [
+        "CPUExecutionProvider"
+      ],
+      "layout": "BTL",
+      "input_shape": [
+        1,
+        12500,
+        60
+      ],
+      "sequence_symbols": 12500,
+      "symbol_rate_hz": 500.0,
+      "sequence_air_time_ms": 25000.0,
+      "prediction_mismatches_vs_matlab": 0,
+      "ser": 0.016,
+      "mean_ms": 21.549710766023054,
+      "median_ms": 20.82585099924472,
+      "p95_ms": 26.10466069954782,
+      "min_ms": 19.628567999461666,
+      "max_ms": 32.323719999112654,
+      "symbols_per_second_median": 600215.5686436694,
+      "median_latency_to_airtime_ratio": 0.0008330340399697888
+    },
+    {
+      "model": "passband_fs20k_h32",
+      "domain": "real_passband",
+      "requested_provider": "CPUExecutionProvider",
+      "provider_chain": [
+        "CPUExecutionProvider"
+      ],
+      "layout": "BTL",
+      "input_shape": [
+        1,
+        12500,
+        120
+      ],
+      "sequence_symbols": 12500,
+      "symbol_rate_hz": 500.0,
+      "sequence_air_time_ms": 25000.0,
+      "prediction_mismatches_vs_matlab": 0,
+      "ser": 0.01088,
+      "mean_ms": 23.81134005799686,
+      "median_ms": 23.159486000622564,
+      "p95_ms": 27.637748850702334,
+      "min_ms": 21.687476000806782,
+      "max_ms": 36.501824000879424,
+      "symbols_per_second_median": 539735.6400597137,
+      "median_latency_to_airtime_ratio": 0.0009263794400249025
+    },
+    {
+      "model": "passband_fs40k_h32",
+      "domain": "real_passband",
+      "requested_provider": "CPUExecutionProvider",
+      "provider_chain": [
+        "CPUExecutionProvider"
+      ],
+      "layout": "BTL",
+      "input_shape": [
+        1,
+        12500,
+        240
+      ],
+      "sequence_symbols": 12500,
+      "symbol_rate_hz": 500.0,
+      "sequence_air_time_ms": 25000.0,
+      "prediction_mismatches_vs_matlab": 0,
+      "ser": 0.01136,
+      "mean_ms": 27.093781503986975,
+      "median_ms": 26.33660300034535,
+      "p95_ms": 31.68970370134047,
+      "min_ms": 25.33727800073393,
+      "max_ms": 39.99930200006929,
+      "symbols_per_second_median": 474624.61274280853,
+      "median_latency_to_airtime_ratio": 0.001053464120013814
+    },
+    {
+      "model": "baseband_8sps_h32",
+      "domain": "complex_baseband_iq_features",
+      "requested_provider": "CPUExecutionProvider",
+      "provider_chain": [
+        "CPUExecutionProvider"
+      ],
+      "layout": "BTL",
+      "input_shape": [
+        1,
+        510,
+        48
+      ],
+      "sequence_symbols": 510,
+      "symbol_rate_hz": 1920000.0,
+      "sequence_air_time_ms": 0.265625,
+      "prediction_mismatches_vs_matlab": 0,
+      "ser": 0.021568627450980392,
+      "mean_ms": 0.9256914579636941,
+      "median_ms": 0.9124264997808496,
+      "p95_ms": 0.947626999732165,
+      "min_ms": 0.8980099992186297,
+      "max_ms": 2.7065419999416918,
+      "symbols_per_second_median": 558949.1319273321,
+      "median_latency_to_airtime_ratio": 3.4350174109396687
+    },
+    {
+      "model": "passband_fs10k_h32",
+      "domain": "real_passband",
+      "requested_provider": "CUDAExecutionProvider",
+      "provider_chain": [
+        "CUDAExecutionProvider",
+        "CPUExecutionProvider"
+      ],
+      "layout": "BTL",
+      "input_shape": [
+        1,
+        12500,
+        60
+      ],
+      "sequence_symbols": 12500,
+      "symbol_rate_hz": 500.0,
+      "sequence_air_time_ms": 25000.0,
+      "prediction_mismatches_vs_matlab": 0,
+      "ser": 0.016,
+      "mean_ms": 231.5591421559875,
+      "median_ms": 230.83177050011727,
+      "p95_ms": 234.13739070010706,
+      "min_ms": 227.57364999961283,
+      "max_ms": 286.6574130002846,
+      "symbols_per_second_median": 54151.99117919363,
+      "median_latency_to_airtime_ratio": 0.009233270820004691
+    },
+    {
+      "model": "passband_fs20k_h32",
+      "domain": "real_passband",
+      "requested_provider": "CUDAExecutionProvider",
+      "provider_chain": [
+        "CUDAExecutionProvider",
+        "CPUExecutionProvider"
+      ],
+      "layout": "BTL",
+      "input_shape": [
+        1,
+        12500,
+        120
+      ],
+      "sequence_symbols": 12500,
+      "symbol_rate_hz": 500.0,
+      "sequence_air_time_ms": 25000.0,
+      "prediction_mismatches_vs_matlab": 0,
+      "ser": 0.01088,
+      "mean_ms": 232.8343386559718,
+      "median_ms": 232.5917734997347,
+      "p95_ms": 235.6111695004074,
+      "min_ms": 229.00544100048137,
+      "max_ms": 239.83529999895836,
+      "symbols_per_second_median": 53742.22747398355,
+      "median_latency_to_airtime_ratio": 0.009303670939989388
+    },
+    {
+      "model": "passband_fs40k_h32",
+      "domain": "real_passband",
+      "requested_provider": "CUDAExecutionProvider",
+      "provider_chain": [
+        "CUDAExecutionProvider",
+        "CPUExecutionProvider"
+      ],
+      "layout": "BTL",
+      "input_shape": [
+        1,
+        12500,
+        240
+      ],
+      "sequence_symbols": 12500,
+      "symbol_rate_hz": 500.0,
+      "sequence_air_time_ms": 25000.0,
+      "prediction_mismatches_vs_matlab": 0,
+      "ser": 0.01136,
+      "mean_ms": 239.69611003197497,
+      "median_ms": 235.1526329994158,
+      "p95_ms": 273.2152054485595,
+      "min_ms": 231.47135700128274,
+      "max_ms": 354.6451909987809,
+      "symbols_per_second_median": 53156.96380074577,
+      "median_latency_to_airtime_ratio": 0.009406105319976632
+    },
+    {
+      "model": "baseband_8sps_h32",
+      "domain": "complex_baseband_iq_features",
+      "requested_provider": "CUDAExecutionProvider",
+      "provider_chain": [
+        "CUDAExecutionProvider",
+        "CPUExecutionProvider"
+      ],
+      "layout": "BTL",
+      "input_shape": [
+        1,
+        510,
+        48
+      ],
+      "sequence_symbols": 510,
+      "symbol_rate_hz": 1920000.0,
+      "sequence_air_time_ms": 0.265625,
+      "prediction_mismatches_vs_matlab": 0,
+      "ser": 0.021568627450980392,
+      "mean_ms": 11.449688400040031,
+      "median_ms": 10.56379600049695,
+      "p95_ms": 15.35596654966866,
+      "min_ms": 10.161001000597025,
+      "max_ms": 21.685848998458823,
+      "symbols_per_second_median": 48278.10002919483,
+      "median_latency_to_airtime_ratio": 39.76958494304734
+    },
+    {
+      "model": "passband_fs10k_h32",
+      "domain": "real_passband",
+      "requested_provider": "TensorrtExecutionProvider",
+      "provider_chain": [
+        "TensorrtExecutionProvider",
+        "CPUExecutionProvider"
+      ],
+      "layout": "BTL",
+      "input_shape": [
+        1,
+        12500,
+        60
+      ],
+      "sequence_symbols": 12500,
+      "symbol_rate_hz": 500.0,
+      "sequence_air_time_ms": 25000.0,
+      "prediction_mismatches_vs_matlab": 0,
+      "ser": 0.016,
+      "mean_ms": 202.8498055119744,
+      "median_ms": 202.8240800000276,
+      "p95_ms": 203.01278489941978,
+      "min_ms": 202.66969300064375,
+      "max_ms": 204.8013040002843,
+      "symbols_per_second_median": 61629.76309321013,
+      "median_latency_to_airtime_ratio": 0.008112963200001105
+    },
+    {
+      "model": "passband_fs20k_h32",
+      "domain": "real_passband",
+      "requested_provider": "TensorrtExecutionProvider",
+      "provider_chain": [
+        "TensorrtExecutionProvider",
+        "CPUExecutionProvider"
+      ],
+      "layout": "BTL",
+      "input_shape": [
+        1,
+        12500,
+        120
+      ],
+      "sequence_symbols": 12500,
+      "symbol_rate_hz": 500.0,
+      "sequence_air_time_ms": 25000.0,
+      "prediction_mismatches_vs_matlab": 0,
+      "ser": 0.01088,
+      "mean_ms": 203.56267133804795,
+      "median_ms": 203.54529350061057,
+      "p95_ms": 203.74634664913174,
+      "min_ms": 203.3526309987792,
+      "max_ms": 204.8635880000802,
+      "symbols_per_second_median": 61411.39293875397,
+      "median_latency_to_airtime_ratio": 0.008141811740024422
+    },
+    {
+      "model": "passband_fs40k_h32",
+      "domain": "real_passband",
+      "requested_provider": "TensorrtExecutionProvider",
+      "provider_chain": [
+        "TensorrtExecutionProvider",
+        "CPUExecutionProvider"
+      ],
+      "layout": "BTL",
+      "input_shape": [
+        1,
+        12500,
+        240
+      ],
+      "sequence_symbols": 12500,
+      "symbol_rate_hz": 500.0,
+      "sequence_air_time_ms": 25000.0,
+      "prediction_mismatches_vs_matlab": 0,
+      "ser": 0.01136,
+      "mean_ms": 207.14757417595683,
+      "median_ms": 207.08353000009083,
+      "p95_ms": 207.6206537485632,
+      "min_ms": 206.71004600080778,
+      "max_ms": 212.057274999097,
+      "symbols_per_second_median": 60362.115712410916,
+      "median_latency_to_airtime_ratio": 0.008283341200003633
+    },
+    {
+      "model": "baseband_8sps_h32",
+      "domain": "complex_baseband_iq_features",
+      "requested_provider": "TensorrtExecutionProvider",
+      "provider_chain": [
+        "TensorrtExecutionProvider",
+        "CPUExecutionProvider"
+      ],
+      "layout": "BTL",
+      "input_shape": [
+        1,
+        510,
+        48
+      ],
+      "sequence_symbols": 510,
+      "symbol_rate_hz": 1920000.0,
+      "sequence_air_time_ms": 0.265625,
+      "prediction_mismatches_vs_matlab": 0,
+      "ser": 0.021568627450980392,
+      "mean_ms": 7.3325637039633875,
+      "median_ms": 7.324661999518867,
+      "p95_ms": 7.389140800114546,
+      "min_ms": 7.295190000149887,
+      "max_ms": 7.854244999180082,
+      "symbols_per_second_median": 69627.78624235497,
+      "median_latency_to_airtime_ratio": 27.575198115835732
+    }
+  ]
+}

@@ -1,0 +1,129 @@
+{
+  "schema_version": 1,
+  "host": {
+    "platform": "Linux-6.8.12-1021-tegra-aarch64-with-glibc2.39",
+    "machine": "aarch64",
+    "python": "3.12.3 (main, Jun 19 2026, 12:46:00) [GCC 13.3.0]",
+    "onnxruntime": "1.24.0",
+    "available_providers": [
+      "TensorrtExecutionProvider",
+      "CUDAExecutionProvider",
+      "CPUExecutionProvider"
+    ]
+  },
+  "requested_providers": [
+    "TensorrtExecutionProvider"
+  ],
+  "warmup": 2,
+  "iterations": 5,
+  "results": [
+    {
+      "model": "passband_fs10k_h32",
+      "domain": "real_passband",
+      "requested_provider": "TensorrtExecutionProvider",
+      "provider_chain": [
+        "TensorrtExecutionProvider",
+        "CPUExecutionProvider"
+      ],
+      "layout": "BTL",
+      "input_shape": [
+        1,
+        12500,
+        60
+      ],
+      "sequence_symbols": 12500,
+      "symbol_rate_hz": 500.0,
+      "sequence_air_time_ms": 25000.0,
+      "prediction_mismatches_vs_matlab": 0,
+      "ser": 0.016,
+      "mean_ms": 203.5446646001219,
+      "median_ms": 203.5360429999855,
+      "p95_ms": 203.61566800020228,
+      "min_ms": 203.50285899985465,
+      "max_ms": 203.63553400056844,
+      "symbols_per_second_median": 61414.184022438174,
+      "median_latency_to_airtime_ratio": 0.00814144171999942
+    },
+    {
+      "model": "passband_fs20k_h32",
+      "domain": "real_passband",
+      "requested_provider": "TensorrtExecutionProvider",
+      "provider_chain": [
+        "TensorrtExecutionProvider",
+        "CPUExecutionProvider"
+      ],
+      "layout": "BTL",
+      "input_shape": [
+        1,
+        12500,
+        120
+      ],
+      "sequence_symbols": 12500,
+      "symbol_rate_hz": 500.0,
+      "sequence_air_time_ms": 25000.0,
+      "prediction_mismatches_vs_matlab": 0,
+      "ser": 0.01088,
+      "mean_ms": 205.07376760033367,
+      "median_ms": 204.40602300004684,
+      "p95_ms": 207.14195540022047,
+      "min_ms": 204.3365490008,
+      "max_ms": 207.81556200017803,
+      "symbols_per_second_median": 61152.796852748,
+      "median_latency_to_airtime_ratio": 0.008176240920001875
+    },
+    {
+      "model": "passband_fs40k_h32",
+      "domain": "real_passband",
+      "requested_provider": "TensorrtExecutionProvider",
+      "provider_chain": [
+        "TensorrtExecutionProvider",
+        "CPUExecutionProvider"
+      ],
+      "layout": "BTL",
+      "input_shape": [
+        1,
+        12500,
+        240
+      ],
+      "sequence_symbols": 12500,
+      "symbol_rate_hz": 500.0,
+      "sequence_air_time_ms": 25000.0,
+      "prediction_mismatches_vs_matlab": 0,
+      "ser": 0.01136,
+      "mean_ms": 208.01089859960484,
+      "median_ms": 208.0217469992931,
+      "p95_ms": 208.05169339946588,
+      "min_ms": 207.9435689993261,
+      "max_ms": 208.05534799910674,
+      "symbols_per_second_median": 60089.87127697989,
+      "median_latency_to_airtime_ratio": 0.008320869879971724
+    },
+    {
+      "model": "baseband_8sps_h32",
+      "domain": "complex_baseband_iq_features",
+      "requested_provider": "TensorrtExecutionProvider",
+      "provider_chain": [
+        "TensorrtExecutionProvider",
+        "CPUExecutionProvider"
+      ],
+      "layout": "BTL",
+      "input_shape": [
+        1,
+        510,
+        48
+      ],
+      "sequence_symbols": 510,
+      "symbol_rate_hz": 1920000.0,
+      "sequence_air_time_ms": 0.265625,
+      "prediction_mismatches_vs_matlab": 0,
+      "ser": 0.021568627450980392,
+      "mean_ms": 7.676143799471902,
+      "median_ms": 7.59788199866307,
+      "p95_ms": 7.916611799373641,
+      "min_ms": 7.583130000057281,
+      "max_ms": 7.99168599951372,
+      "symbols_per_second_median": 67123.96956016691,
+      "median_latency_to_airtime_ratio": 28.60379105379038
+    }
+  ]
+}

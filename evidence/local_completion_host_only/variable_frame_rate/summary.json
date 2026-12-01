@@ -1,0 +1,108 @@
+{
+  "schema_version": 1,
+  "experiment": "baseband_variable_frame_and_symbol_rate_local_validation",
+  "status": "complete",
+  "scope": "QPSK functional validation after conversion to the model's fixed 8 samples/symbol. This is not an Orin timing result.",
+  "environment": {
+    "platform": "Linux-7.0.0-28-generic-x86_64-with-glibc2.39",
+    "python": "3.12.3",
+    "onnxruntime": "1.27.0",
+    "provider": "CPUExecutionProvider"
+  },
+  "model": "baseband_deployment/artifacts/baseband_lstm_v3_latency1_full/python_export/model_batch.onnx",
+  "model_contract": {
+    "feature_dim": 48,
+    "fixed_sequence_length": 510,
+    "output_classes": 4,
+    "supported_modulation": "QPSK",
+    "multi_modulation_status": "not supported by this four-class output layer; 8PSK/16APSK require a new output layer, new labels, and retraining"
+  },
+  "symbol_rate_summary": [
+    {
+      "tx_oversampling": 32,
+      "symbol_rate_hz": 960000.0,
+      "trials": 30,
+      "symbols": 15300,
+      "pooled_ser": 0.012941176470588235,
+      "mean_ser": 0.012941176470588234,
+      "median_ser": 0.008823529411764706,
+      "iqr_low": 0.006372549019607843,
+      "iqr_high": 0.015196078431372549
+    },
+    {
+      "tx_oversampling": 16,
+      "symbol_rate_hz": 1920000.0,
+      "trials": 30,
+      "symbols": 15300,
+      "pooled_ser": 0.013790849673202614,
+      "mean_ser": 0.013790849673202614,
+      "median_ser": 0.00980392156862745,
+      "iqr_low": 0.00392156862745098,
+      "iqr_high": 0.01764705882352941
+    },
+    {
+      "tx_oversampling": 8,
+      "symbol_rate_hz": 3840000.0,
+      "trials": 30,
+      "symbols": 15300,
+      "pooled_ser": 0.03065359477124183,
+      "mean_ser": 0.03065359477124183,
+      "median_ser": 0.010784313725490196,
+      "iqr_low": 0.0058823529411764705,
+      "iqr_high": 0.020098039215686272
+    }
+  ],
+  "dvb_s2_short_frame_adapter": [
+    {
+      "tx_oversampling": 32,
+      "symbol_rate_hz": 960000.0,
+      "physical_frame_symbols_no_pilots": 8190,
+      "pl_header_symbols": 90,
+      "payload_symbols": 8100,
+      "neural_decisions": 8098,
+      "fixed_sequence_length": 510,
+      "batch_chunks": 16,
+      "valid_lengths": "510,510,510,510,510,510,510,510,510,510,510,510,510,510,510,448",
+      "padded_symbols": 62,
+      "roundtrip_length_matches": true,
+      "errors": 440,
+      "ser": 0.05433440355643369
+    },
+    {
+      "tx_oversampling": 16,
+      "symbol_rate_hz": 1920000.0,
+      "physical_frame_symbols_no_pilots": 8190,
+      "pl_header_symbols": 90,
+      "payload_symbols": 8100,
+      "neural_decisions": 8098,
+      "fixed_sequence_length": 510,
+      "batch_chunks": 16,
+      "valid_lengths": "510,510,510,510,510,510,510,510,510,510,510,510,510,510,510,448",
+      "padded_symbols": 62,
+      "roundtrip_length_matches": true,
+      "errors": 256,
+      "ser": 0.0316127438873796
+    },
+    {
+      "tx_oversampling": 8,
+      "symbol_rate_hz": 3840000.0,
+      "physical_frame_symbols_no_pilots": 8190,
+      "pl_header_symbols": 90,
+      "payload_symbols": 8100,
+      "neural_decisions": 8098,
+      "fixed_sequence_length": 510,
+      "batch_chunks": 16,
+      "valid_lengths": "510,510,510,510,510,510,510,510,510,510,510,510,510,510,510,448",
+      "padded_symbols": 62,
+      "roundtrip_length_matches": true,
+      "errors": 253,
+      "ser": 0.03124228204494937
+    }
+  ],
+  "acceptance": {
+    "all_rate_trials_finite": true,
+    "all_full_frames_roundtrip": true,
+    "dvb_s2_chunk_count_is_16": true,
+    "last_chunk_valid_symbols_is_448": true
+  }
+}

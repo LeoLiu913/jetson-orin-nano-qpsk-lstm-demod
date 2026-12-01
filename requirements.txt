@@ -1,0 +1,9 @@
+# Core runtime & ONNX evaluation dependencies
+# On Jetson Orin Nano (JetPack / L4T R39.2), install the matching NVIDIA onnxruntime-gpu wheel.
+numpy>=1.26
+scipy>=1.11
+h5py>=3.10
+onnx>=1.16
+onnxconverter-common>=1.14
+onnxruntime>=1.18
+matplotlib>=3.8

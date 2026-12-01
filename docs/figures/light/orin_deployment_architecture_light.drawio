@@ -1,0 +1,110 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mxfile host="Electron" version="24.7.17" type="device">
+  <diagram id="orin-arch-light" name="Orin Deployment Architecture">
+    <mxGraphModel dx="960" dy="704" grid="1" gridSize="8" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="960" pageHeight="704" background="#FFFFFF" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="bg_canvas" value="" style="rounded=0;whiteSpace=wrap;html=1;container=1;collapsible=0;pointerEvents=0;fillColor=#FFFFFF;strokeColor=none;" vertex="1" parent="1">
+          <mxGeometry x="0" y="0" width="960" height="704" as="geometry" />
+        </mxCell>
+        <mxCell id="row1" value="&lt;div style=&quot;font-family:Helvetica;font-size:13px;font-weight:700;color:#0F172A;text-align:left;padding-left:10px;&quot;&gt;1. DUAL-DOMAIN INPUT &amp;amp; VECTORIZED HOST-CPU PREPROCESSING&lt;span style=&quot;font-weight:400;font-size:11.5px;color:#475569;&quot;&gt;  |  Passband (500 sym/s) &amp;amp; Baseband 8 sps (1.92 Msym/s)&lt;/span&gt;&lt;/div&gt;" style="rounded=1;arcSize=4;whiteSpace=wrap;html=1;container=1;collapsible=0;pointerEvents=0;fillColor=#F8FAFC;strokeColor=#CBD5E1;strokeWidth=1.5;verticalAlign=top;align=left;spacingTop=6;" vertex="1" parent="bg_canvas">
+          <mxGeometry x="16" y="16" width="928" height="196" as="geometry" />
+        </mxCell>
+        <mxCell id="r1_c1" value="&lt;div style=&quot;font-family:Helvetica;line-height:1.28;text-align:left;&quot;&gt;&lt;div style=&quot;font-size:12.5px;font-weight:700;color:#0F172A;margin-bottom:4px;&quot;&gt;Dual Evaluation Tracks&lt;/div&gt;&lt;div style=&quot;font-size:11.8px;color:#1E293B;&quot;&gt;• Passband: Fs = 10 / 20 / 40 kHz&lt;/div&gt;&lt;div style=&quot;font-size:11.8px;color:#1E293B;&quot;&gt;• Baseband: 8 sps (15.36 MS/s)&lt;/div&gt;&lt;div style=&quot;font-size:11.8px;color:#1E293B;&quot;&gt;• 510 QPSK sym/frame (0.266 ms)&lt;/div&gt;&lt;div style=&quot;font-size:11.2px;font-family:Courier New,monospace;color:#1D4ED8;margin-top:3px;&quot;&gt;deployment_paths.py&lt;/div&gt;&lt;/div&gt;" style="rounded=1;arcSize=6;whiteSpace=wrap;html=1;fillColor=#EFF6FF;strokeColor=#2563EB;strokeWidth=1.4;verticalAlign=top;align=left;spacingLeft=10;spacingRight=8;spacingTop=8;spacingBottom=6;" vertex="1" parent="row1">
+          <mxGeometry x="16" y="40" width="198" height="140" as="geometry" />
+        </mxCell>
+        <mxCell id="r1_c2" value="&lt;div style=&quot;font-family:Helvetica;line-height:1.28;text-align:left;&quot;&gt;&lt;div style=&quot;font-size:12.5px;font-weight:700;color:#0F172A;margin-bottom:4px;&quot;&gt;CFO NCO &amp;amp; Polyphase SRRC&lt;/div&gt;&lt;div style=&quot;font-size:11.8px;color:#1E293B;&quot;&gt;• 4th-power blind CFO + NCO&lt;/div&gt;&lt;div style=&quot;font-size:11.8px;color:#1E293B;&quot;&gt;• SRRC (α=0.25) + fixed /4 dec&lt;/div&gt;&lt;div style=&quot;font-size:11.8px;color:#1E293B;&quot;&gt;• Polyphase upfirdn (2.16x)&lt;/div&gt;&lt;div style=&quot;font-size:11.2px;font-family:Courier New,monospace;color:#1D4ED8;margin-top:3px;&quot;&gt;baseband_runtime*.py&lt;/div&gt;&lt;/div&gt;" style="rounded=1;arcSize=6;whiteSpace=wrap;html=1;fillColor=#EFF6FF;strokeColor=#2563EB;strokeWidth=1.4;verticalAlign=top;align=left;spacingLeft=10;spacingRight=8;spacingTop=8;spacingBottom=6;" vertex="1" parent="row1">
+          <mxGeometry x="246" y="40" width="202" height="140" as="geometry" />
+        </mxCell>
+        <mxCell id="r1_c3" value="&lt;div style=&quot;font-family:Helvetica;line-height:1.28;text-align:left;&quot;&gt;&lt;div style=&quot;font-size:12.5px;font-weight:700;color:#0F172A;margin-bottom:4px;&quot;&gt;Causal AGC &amp;amp; Header Sync&lt;/div&gt;&lt;div style=&quot;font-size:11.8px;color:#1E293B;&quot;&gt;• Running-sum AGC (134x faster)&lt;/div&gt;&lt;div style=&quot;font-size:11.8px;color:#1E293B;&quot;&gt;• DVB-S2 PL-header SOF sync&lt;/div&gt;&lt;div style=&quot;font-size:11.8px;color:#1E293B;&quot;&gt;• Zero-copy 48-D sliding window&lt;/div&gt;&lt;div style=&quot;font-size:11.2px;font-family:Courier New,monospace;color:#1D4ED8;margin-top:3px;&quot;&gt;dvb_s2_header_sync.py&lt;/div&gt;&lt;/div&gt;" style="rounded=1;arcSize=6;whiteSpace=wrap;html=1;fillColor=#EFF6FF;strokeColor=#2563EB;strokeWidth=1.4;verticalAlign=top;align=left;spacingLeft=10;spacingRight=8;spacingTop=8;spacingBottom=6;" vertex="1" parent="row1">
+          <mxGeometry x="480" y="40" width="202" height="140" as="geometry" />
+        </mxCell>
+        <mxCell id="r1_c4" value="&lt;div style=&quot;font-family:Helvetica;line-height:1.28;text-align:left;&quot;&gt;&lt;div style=&quot;font-size:12.5px;font-weight:700;color:#0F172A;margin-bottom:4px;&quot;&gt;Stateless Chunk Adapter&lt;/div&gt;&lt;div style=&quot;font-size:11.8px;color:#1E293B;&quot;&gt;• Fixed [B, 510, D] ONNX tensor&lt;/div&gt;&lt;div style=&quot;font-size:11.8px;color:#1E293B;&quot;&gt;• D=48 (BB) | D=21..81 (PB)&lt;/div&gt;&lt;div style=&quot;font-size:11.8px;color:#1E293B;&quot;&gt;• Arbitrary frame adapter (16.2k)&lt;/div&gt;&lt;div style=&quot;font-size:11.2px;font-family:Courier New,monospace;color:#1D4ED8;margin-top:3px;&quot;&gt;fixed_sequence_adapter.py&lt;/div&gt;&lt;/div&gt;" style="rounded=1;arcSize=6;whiteSpace=wrap;html=1;fillColor=#EFF6FF;strokeColor=#2563EB;strokeWidth=1.4;verticalAlign=top;align=left;spacingLeft=10;spacingRight=8;spacingTop=8;spacingBottom=6;" vertex="1" parent="row1">
+          <mxGeometry x="714" y="40" width="198" height="140" as="geometry" />
+        </mxCell>
+        <mxCell id="e_r1_12" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#2563EB;strokeWidth=2;endArrow=blockThin;endFill=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="row1" source="r1_c1" target="r1_c2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_r1_23" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#2563EB;strokeWidth=2;endArrow=blockThin;endFill=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="row1" source="r1_c2" target="r1_c3">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_r1_34" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#2563EB;strokeWidth=2;endArrow=blockThin;endFill=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="row1" source="r1_c3" target="r1_c4">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_c1_down" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#2563EB;strokeWidth=2.2;endArrow=blockThin;endFill=1;" edge="1" parent="bg_canvas">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="830" y="212" as="sourcePoint" />
+            <mxPoint x="830" y="252" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="lbl_c1" value="&lt;div style=&quot;font-family:Helvetica;font-size:11.8px;font-weight:700;color:#1D4ED8;text-align:right;&quot;&gt;FP32 Feature Tensor [B, 510, 48] (IOBinding / Shared-Memory Queue)&lt;/div&gt;" style="text;html=1;strokeColor=none;fillColor=none;align=right;verticalAlign=middle;whiteSpace=nowrap;" vertex="1" parent="bg_canvas">
+          <mxGeometry x="380" y="222" width="438" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="row2" value="&lt;div style=&quot;font-family:Helvetica;font-size:13px;font-weight:700;color:#B45309;text-align:left;padding-left:10px;&quot;&gt;2. JETSON ORIN NANO 15W EDGE RUNTIME — ONNX RUNTIME GPU 1.24.0&lt;span style=&quot;font-weight:400;font-size:11.5px;color:#475569;&quot;&gt;  |  aarch64 · L4T R39.2 · CUDA 13.2 · No On-Board Training&lt;/span&gt;&lt;/div&gt;" style="rounded=1;arcSize=4;whiteSpace=wrap;html=1;container=1;collapsible=0;pointerEvents=0;fillColor=#FFFBEB;strokeColor=#D97706;strokeWidth=2.2;verticalAlign=top;align=left;spacingTop=6;" vertex="1" parent="bg_canvas">
+          <mxGeometry x="16" y="252" width="928" height="236" as="geometry" />
+        </mxCell>
+        <mxCell id="ep_cpu" value="&lt;div style=&quot;font-family:Helvetica;line-height:1.28;text-align:left;&quot;&gt;&lt;div style=&quot;font-size:12.5px;font-weight:700;color:#15803D;margin-bottom:4px;&quot;&gt;CPUExecutionProvider (6c ARM A78AE)&lt;/div&gt;&lt;div style=&quot;font-size:11.8px;font-weight:700;color:#1E293B;&quot;&gt;• Best B=1: 0.912 ms (0.559 Msym/s)&lt;/div&gt;&lt;div style=&quot;font-size:11.8px;color:#1E293B;&quot;&gt;• Dynamic B=16: 5.16 ms (1.582 Msym/s)&lt;/div&gt;&lt;div style=&quot;font-size:11.8px;color:#1E293B;&quot;&gt;• Passband B=1: 20.8–26.3 ms (475–600k)&lt;/div&gt;&lt;div style=&quot;font-size:11.8px;color:#1E293B;&quot;&gt;• Zero GPU kernel/copy launch overhead&lt;/div&gt;&lt;/div&gt;" style="rounded=1;arcSize=6;whiteSpace=wrap;html=1;fillColor=#ECFDF5;strokeColor=#16A34A;strokeWidth=1.8;verticalAlign=top;align=left;spacingLeft=10;spacingRight=8;spacingTop=8;spacingBottom=6;" vertex="1" parent="row2">
+          <mxGeometry x="16" y="40" width="286" height="128" as="geometry" />
+        </mxCell>
+        <mxCell id="ep_trt" value="&lt;div style=&quot;font-family:Helvetica;line-height:1.28;text-align:left;&quot;&gt;&lt;div style=&quot;font-size:12.5px;font-weight:700;color:#0F172A;margin-bottom:4px;&quot;&gt;TensorrtExecutionProvider (Ampere)&lt;/div&gt;&lt;div style=&quot;font-size:11.8px;color:#1E293B;&quot;&gt;• B=1 FP32 / FP16 IOB: 7.33 / 6.65 ms&lt;/div&gt;&lt;div style=&quot;font-size:11.8px;color:#1E293B;&quot;&gt;• Dynamic B=16 FP16 IOB: 10.49 ms (0.78M)&lt;/div&gt;&lt;div style=&quot;font-size:11.8px;font-weight:700;color:#1E293B;&quot;&gt;• Gate: NVIDIA_TF32_OVERRIDE=0 (0 err)&lt;/div&gt;&lt;div style=&quot;font-size:11.8px;color:#1E293B;&quot;&gt;• Engine cache cuts cold start to ~2.1 s&lt;/div&gt;&lt;/div&gt;" style="rounded=1;arcSize=6;whiteSpace=wrap;html=1;fillColor=#F1F5F9;strokeColor=#64748B;strokeWidth=1.4;verticalAlign=top;align=left;spacingLeft=10;spacingRight=8;spacingTop=8;spacingBottom=6;" vertex="1" parent="row2">
+          <mxGeometry x="321" y="40" width="286" height="128" as="geometry" />
+        </mxCell>
+        <mxCell id="ep_cuda" value="&lt;div style=&quot;font-family:Helvetica;line-height:1.28;text-align:left;&quot;&gt;&lt;div style=&quot;font-size:12.5px;font-weight:700;color:#0F172A;margin-bottom:4px;&quot;&gt;CUDAExecutionProvider (cuDNN)&lt;/div&gt;&lt;div style=&quot;font-size:11.8px;color:#1E293B;&quot;&gt;• B=1 FP32: 10.56 ms (0.048 Msym/s)&lt;/div&gt;&lt;div style=&quot;font-size:11.8px;color:#1E293B;&quot;&gt;• Dynamic B=16 FP32 IOB: 10.82 ms (0.76M)&lt;/div&gt;&lt;div style=&quot;font-size:11.8px;color:#1E293B;&quot;&gt;• Passband B=1: 230.8–235.2 ms&lt;/div&gt;&lt;div style=&quot;font-size:11.8px;color:#1E293B;&quot;&gt;• Sequential T=510 recurrence bound&lt;/div&gt;&lt;/div&gt;" style="rounded=1;arcSize=6;whiteSpace=wrap;html=1;fillColor=#F1F5F9;strokeColor=#64748B;strokeWidth=1.4;verticalAlign=top;align=left;spacingLeft=10;spacingRight=8;spacingTop=8;spacingBottom=6;" vertex="1" parent="row2">
+          <mxGeometry x="626" y="40" width="286" height="128" as="geometry" />
+        </mxCell>
+        <mxCell id="model_bar" value="&lt;div style=&quot;font-family:Helvetica;line-height:1.28;text-align:left;&quot;&gt;&lt;span style=&quot;font-size:12.2px;font-weight:700;color:#B45309;&quot;&gt;Frozen H32 Sequence Classifier (LSTM(32) → LayerNorm → FC(4) → Softmax → Argmax): &lt;/span&gt;&lt;span style=&quot;font-size:11.8px;color:#1E293B;&quot;&gt;0 / 241,920 Baseband &amp;amp; 0 Passband Golden decision mismatches vs. MATLAB across CPU, CUDA &amp;amp; TensorRT (FP16 max ΔP = 1.34e-3).&lt;/span&gt;&lt;/div&gt;" style="rounded=1;arcSize=6;whiteSpace=wrap;html=1;dashed=1;dashPattern=6 4;fillColor=#FFFFFF;strokeColor=#64748B;strokeWidth=1.3;verticalAlign=middle;align=left;spacingLeft=12;spacingRight=12;" vertex="1" parent="row2">
+          <mxGeometry x="16" y="180" width="896" height="44" as="geometry" />
+        </mxCell>
+        <mxCell id="e_c2_left" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#475569;strokeWidth=2;endArrow=blockThin;endFill=1;" edge="1" parent="bg_canvas">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="242" y="488" as="sourcePoint" />
+            <mxPoint x="242" y="528" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="lbl_c2_l" value="&lt;div style=&quot;font-family:Helvetica;font-size:11.6px;font-weight:700;color:#1E293B;text-align:left;&quot;&gt;QPSK Decisions &amp;amp; SER Parity&lt;/div&gt;" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=nowrap;" vertex="1" parent="bg_canvas">
+          <mxGeometry x="252" y="498" width="200" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="e_c2_right" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#475569;strokeWidth=2;endArrow=blockThin;endFill=1;" edge="1" parent="bg_canvas">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="718" y="488" as="sourcePoint" />
+            <mxPoint x="718" y="528" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="lbl_c2_r" value="&lt;div style=&quot;font-family:Helvetica;font-size:11.6px;font-weight:700;color:#1E293B;text-align:right;&quot;&gt;Latency &amp;amp; tegrastats Telemetry&lt;/div&gt;" style="text;html=1;strokeColor=none;fillColor=none;align=right;verticalAlign=middle;whiteSpace=nowrap;" vertex="1" parent="bg_canvas">
+          <mxGeometry x="496" y="498" width="212" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="row3_left" value="&lt;div style=&quot;font-family:Helvetica;line-height:1.28;text-align:left;&quot;&gt;&lt;div style=&quot;font-size:12.5px;font-weight:700;color:#0F172A;margin-bottom:4px;&quot;&gt;3A. ON-BOARD HARDWARE EVIDENCE (orin_nano_jp72_15w_run1)&lt;/div&gt;&lt;div style=&quot;font-size:11.8px;color:#1E293B;&quot;&gt;• SER Gain: Beats MF, RLS-DFE &amp;amp; batch MMSE-DFE across 21/21 SNR&lt;/div&gt;&lt;div style=&quot;font-size:11.8px;font-weight:700;color:#1E293B;&quot;&gt;• Board Power (VDD_IN): 4.93 W mean (4.28 – 6.75 W, 42m35s)&lt;/div&gt;&lt;div style=&quot;font-size:11.8px;color:#1E293B;&quot;&gt;• Thermals &amp;amp; RAM: CPU 43.97 °C max | GPU 45.03 °C | RAM 6.9/7.5 GB&lt;/div&gt;&lt;div style=&quot;font-size:11.2px;font-family:Courier New,monospace;color:#1D4ED8;margin-top:3px;&quot;&gt;evidence/orin_nano_jp72_15w_run1/&lt;/div&gt;&lt;/div&gt;" style="rounded=1;arcSize=5;whiteSpace=wrap;html=1;fillColor=#F8FAFC;strokeColor=#CBD5E1;strokeWidth=1.5;verticalAlign=top;align=left;spacingLeft=12;spacingRight=10;spacingTop=10;spacingBottom=8;" vertex="1" parent="bg_canvas">
+          <mxGeometry x="16" y="528" width="452" height="136" as="geometry" />
+        </mxCell>
+        <mxCell id="row3_right" value="&lt;div style=&quot;font-family:Helvetica;line-height:1.28;text-align:left;&quot;&gt;&lt;div style=&quot;font-size:12.5px;font-weight:700;color:#0F172A;margin-bottom:4px;&quot;&gt;3B. SINGLE-STREAM BOTTLENECK &amp;amp; FPGA FOLLOW-UP&lt;/div&gt;&lt;div style=&quot;font-size:11.8px;font-weight:700;color:#1E293B;&quot;&gt;• Single-Stream Gap (B=1): 0.559 Msym/s = 29.1% of 1.92 Msym/s target&lt;/div&gt;&lt;div style=&quot;font-size:11.8px;color:#1E293B;&quot;&gt;• Host Stream-Drop: 0.08% @ 0.50M | 2.09% @ 0.74M | 66.4% @ 1.92M&lt;/div&gt;&lt;div style=&quot;font-size:11.8px;color:#1E293B;&quot;&gt;• Host INT8 Study: 73–76% smaller ONNX, max |ΔSER| ≤ 4.34e-4&lt;/div&gt;&lt;div style=&quot;font-size:11.2px;font-family:Courier New,monospace;color:#1D4ED8;margin-top:3px;&quot;&gt;Motivates -&amp;gt; folded-cifg-lstm-fpga-rtl (0.96 Mvec/s, II=104)&lt;/div&gt;&lt;/div&gt;" style="rounded=1;arcSize=5;whiteSpace=wrap;html=1;fillColor=#F8FAFC;strokeColor=#CBD5E1;strokeWidth=1.5;verticalAlign=top;align=left;spacingLeft=12;spacingRight=10;spacingTop=10;spacingBottom=8;" vertex="1" parent="bg_canvas">
+          <mxGeometry x="492" y="528" width="452" height="136" as="geometry" />
+        </mxCell>
+        <mxCell id="leg_e1" value="" style="edgeStyle=none;html=1;strokeColor=#2563EB;strokeWidth=2.2;endArrow=blockThin;endFill=1;" edge="1" parent="bg_canvas">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="24" y="686" as="sourcePoint" />
+            <mxPoint x="64" y="686" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="leg_t1" value="&lt;div style=&quot;font-family:Helvetica;font-size:11.5px;color:#475569;&quot;&gt;IQ / Feature Tensor Datapath&lt;/div&gt;" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=nowrap;" vertex="1" parent="bg_canvas">
+          <mxGeometry x="70" y="676" width="200" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="leg_e2" value="" style="edgeStyle=none;html=1;strokeColor=#475569;strokeWidth=2;endArrow=blockThin;endFill=1;" edge="1" parent="bg_canvas">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="296" y="686" as="sourcePoint" />
+            <mxPoint x="336" y="686" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="leg_t2" value="&lt;div style=&quot;font-family:Helvetica;font-size:11.5px;color:#475569;&quot;&gt;Decisions &amp;amp; Telemetry Output&lt;/div&gt;" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=nowrap;" vertex="1" parent="bg_canvas">
+          <mxGeometry x="342" y="676" width="200" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="leg_b3" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFBEB;strokeColor=#D97706;strokeWidth=2;" vertex="1" parent="bg_canvas">
+          <mxGeometry x="568" y="679" width="20" height="14" as="geometry" />
+        </mxCell>
+        <mxCell id="leg_t3" value="&lt;div style=&quot;font-family:Helvetica;font-size:11.5px;color:#475569;&quot;&gt;On-Board Jetson Orin Nano 15W Execution Boundary&lt;/div&gt;" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=nowrap;" vertex="1" parent="bg_canvas">
+          <mxGeometry x="596" y="676" width="340" height="20" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

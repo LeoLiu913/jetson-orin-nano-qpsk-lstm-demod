@@ -1,0 +1,6 @@
+symbol_rate_hz,slots,duration_seconds,frame_interval_ms,scheduled_frames,processed_frames,dropped_frames,drop_rate,processed_symbols_per_second,latency_median_ms,latency_p99_ms,preprocess_median_ms,inference_median_ms,prediction_mismatches,all_decisions_match,report
+500000.0,4,5.0,1.02,4901,4897,4,0.0008161599673536013,499691.31830764987,1.185928,3.700705399999999,0.673196,0.391728,0,True,baseband_deployment/artifacts/local_completion/stream_drop/rate_500000_slots_4.json
+742000.0,4,5.0,0.6873315363881402,7274,7122,152,0.020896343139950507,726587.3037967057,1.911,4.355559389999999,0.6581144999999999,0.3414875,0,True,baseband_deployment/artifacts/local_completion/stream_drop/rate_742000_slots_4.json
+1920000.0,4,5.0,0.265625,18823,6333,12490,0.6635499123412846,646018.020213467,3.2176,6.314385280000005,0.722196,0.356604,0,True,baseband_deployment/artifacts/local_completion/stream_drop/rate_1920000_slots_4.json
+1920000.0,16,5.0,0.265625,18823,6159,12664,0.6727939223290655,628264.6540536395,12.782196,19.35183026,0.743223,0.363763,0,True,baseband_deployment/artifacts/local_completion/stream_drop/rate_1920000_slots_16.json
+1920000.0,64,5.0,0.265625,18823,6161,12662,0.6726876693407002,628471.9268154213,52.412704,60.75246219999996,0.744442,0.362733,0,True,baseband_deployment/artifacts/local_completion/stream_drop/rate_1920000_slots_64.json

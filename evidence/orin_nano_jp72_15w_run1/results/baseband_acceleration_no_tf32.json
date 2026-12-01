@@ -1,0 +1,1572 @@
+{
+  "schema_version": 1,
+  "host": {
+    "platform": "Linux-6.8.12-1021-tegra-aarch64-with-glibc2.39",
+    "machine": "aarch64",
+    "python": "3.12.3",
+    "onnxruntime": "1.24.0",
+    "available_providers": [
+      "TensorrtExecutionProvider",
+      "CUDAExecutionProvider",
+      "CPUExecutionProvider"
+    ]
+  },
+  "artifact_dir": "/home/orinnano/Desktop/ORIN/orin_professor_receiver_e2e/baseband_deployment/artifacts/baseband_lstm_v3_latency1_full/python_export",
+  "warmup": 50,
+  "iterations": 500,
+  "measurement_contract": {
+    "blocking_session_run": "CPU NumPy input and CPU output; includes transfers",
+    "device_resident_io_binding": "input/output preallocated on CUDA device; excludes steady-state host transfers",
+    "session_creation_excluded": true
+  },
+  "rows": [
+    {
+      "variant": "fp32_fixed",
+      "precision": "fp32",
+      "dynamic_batch": false,
+      "model": "/home/orinnano/Desktop/ORIN/orin_professor_receiver_e2e/baseband_deployment/artifacts/baseband_lstm_v3_latency1_full/python_export/model.onnx",
+      "provider": "CPUExecutionProvider",
+      "batch_size": 1,
+      "status": "ok",
+      "provider_chain": [
+        "CPUExecutionProvider"
+      ],
+      "session_creation_seconds": 0.024277041999994253,
+      "input_shape": [
+        1,
+        510,
+        48
+      ],
+      "prediction_mismatches_vs_matlab": 0,
+      "max_probability_abs_error_vs_matlab": 2.682209014892578e-07,
+      "ser": 0.021568627450980392,
+      "total_symbols": 510,
+      "batch_air_time_ms": 0.265625,
+      "node_provider_counts": {
+        "CPUExecutionProvider": 10
+      },
+      "blocking_session_run": {
+        "mean_ms": 0.9747193479990983,
+        "median_ms": 0.9175609999942935,
+        "p95_ms": 0.9953938000080595,
+        "min_ms": 0.9041359999173437,
+        "max_ms": 4.374274999918271,
+        "symbols_per_second_median": 555821.356839678,
+        "latency_to_airtime_ratio": 3.4543472940961637
+      }
+    },
+    {
+      "variant": "fp32_fixed",
+      "precision": "fp32",
+      "dynamic_batch": false,
+      "model": "/home/orinnano/Desktop/ORIN/orin_professor_receiver_e2e/baseband_deployment/artifacts/baseband_lstm_v3_latency1_full/python_export/model.onnx",
+      "provider": "CUDAExecutionProvider",
+      "batch_size": 1,
+      "status": "ok",
+      "provider_chain": [
+        "CUDAExecutionProvider",
+        "CPUExecutionProvider"
+      ],
+      "session_creation_seconds": 4.302126471000065,
+      "input_shape": [
+        1,
+        510,
+        48
+      ],
+      "prediction_mismatches_vs_matlab": 0,
+      "max_probability_abs_error_vs_matlab": 2.384185791015625e-07,
+      "ser": 0.021568627450980392,
+      "total_symbols": 510,
+      "batch_air_time_ms": 0.265625,
+      "node_provider_counts": {
+        "CUDAExecutionProvider": 10
+      },
+      "blocking_session_run": {
+        "mean_ms": 10.504356584000789,
+        "median_ms": 10.44362549998823,
+        "p95_ms": 10.73569079995309,
+        "min_ms": 10.225548999983403,
+        "max_ms": 13.160950000042249,
+        "symbols_per_second_median": 48833.61625716805,
+        "latency_to_airtime_ratio": 39.31717835289686
+      },
+      "device_resident_io_binding": {
+        "mean_ms": 10.50603685200349,
+        "median_ms": 10.28649500000256,
+        "p95_ms": 11.24063180009216,
+        "min_ms": 10.040379999963989,
+        "max_ms": 21.35436099990784,
+        "symbols_per_second_median": 49579.5701062289,
+        "latency_to_airtime_ratio": 38.72562823530376,
+        "prediction_mismatches_vs_matlab": 0
+      }
+    },
+    {
+      "variant": "fp32_fixed",
+      "precision": "fp32",
+      "dynamic_batch": false,
+      "model": "/home/orinnano/Desktop/ORIN/orin_professor_receiver_e2e/baseband_deployment/artifacts/baseband_lstm_v3_latency1_full/python_export/model.onnx",
+      "provider": "TensorrtExecutionProvider",
+      "batch_size": 1,
+      "status": "ok",
+      "provider_chain": [
+        "TensorrtExecutionProvider",
+        "CUDAExecutionProvider",
+        "CPUExecutionProvider"
+      ],
+      "session_creation_seconds": 17.299936120999973,
+      "input_shape": [
+        1,
+        510,
+        48
+      ],
+      "prediction_mismatches_vs_matlab": 0,
+      "max_probability_abs_error_vs_matlab": 2.384185791015625e-07,
+      "ser": 0.021568627450980392,
+      "total_symbols": 510,
+      "batch_air_time_ms": 0.265625,
+      "node_provider_counts": {
+        "TensorrtExecutionProvider": 1
+      },
+      "blocking_session_run": {
+        "mean_ms": 8.405365477999567,
+        "median_ms": 8.313683999972454,
+        "p95_ms": 8.696030249950581,
+        "min_ms": 7.508082000072136,
+        "max_ms": 11.952310999959082,
+        "symbols_per_second_median": 61344.64576735052,
+        "latency_to_airtime_ratio": 31.298575058719827
+      },
+      "device_resident_io_binding": {
+        "mean_ms": 8.161247290003303,
+        "median_ms": 8.107248500039077,
+        "p95_ms": 8.424162549994207,
+        "min_ms": 8.046367000019927,
+        "max_ms": 8.837451000090368,
+        "symbols_per_second_median": 62906.66925992731,
+        "latency_to_airtime_ratio": 30.52140611779417,
+        "prediction_mismatches_vs_matlab": 0
+      }
+    },
+    {
+      "variant": "fp16_fixed",
+      "precision": "fp16",
+      "dynamic_batch": false,
+      "model": "/home/orinnano/Desktop/ORIN/orin_professor_receiver_e2e/baseband_deployment/artifacts/baseband_lstm_v3_latency1_full/python_export/model_fp16.onnx",
+      "provider": "CPUExecutionProvider",
+      "batch_size": 1,
+      "status": "ok",
+      "provider_chain": [
+        "CPUExecutionProvider"
+      ],
+      "session_creation_seconds": 0.11653545199999371,
+      "input_shape": [
+        1,
+        510,
+        48
+      ],
+      "prediction_mismatches_vs_matlab": 0,
+      "max_probability_abs_error_vs_matlab": 0.0007925033569335938,
+      "ser": 0.021568627450980392,
+      "total_symbols": 510,
+      "batch_air_time_ms": 0.265625,
+      "node_provider_counts": {
+        "CPUExecutionProvider": 26
+      },
+      "blocking_session_run": {
+        "mean_ms": 1.0314809300009529,
+        "median_ms": 1.0194050000222887,
+        "p95_ms": 1.057248000046229,
+        "min_ms": 1.0023960001035448,
+        "max_ms": 3.011861000004501,
+        "symbols_per_second_median": 500291.83689392253,
+        "latency_to_airtime_ratio": 3.8377600000839105
+      }
+    },
+    {
+      "variant": "fp16_fixed",
+      "precision": "fp16",
+      "dynamic_batch": false,
+      "model": "/home/orinnano/Desktop/ORIN/orin_professor_receiver_e2e/baseband_deployment/artifacts/baseband_lstm_v3_latency1_full/python_export/model_fp16.onnx",
+      "provider": "CUDAExecutionProvider",
+      "batch_size": 1,
+      "status": "ok",
+      "provider_chain": [
+        "CUDAExecutionProvider",
+        "CPUExecutionProvider"
+      ],
+      "session_creation_seconds": 0.055945858000086446,
+      "input_shape": [
+        1,
+        510,
+        48
+      ],
+      "prediction_mismatches_vs_matlab": 0,
+      "max_probability_abs_error_vs_matlab": 0.0010419487953186035,
+      "ser": 0.021568627450980392,
+      "total_symbols": 510,
+      "batch_air_time_ms": 0.265625,
+      "node_provider_counts": {
+        "CUDAExecutionProvider": 12
+      },
+      "blocking_session_run": {
+        "mean_ms": 11.219573099999252,
+        "median_ms": 11.12988149998273,
+        "p95_ms": 11.7287435500657,
+        "min_ms": 10.783989999936239,
+        "max_ms": 14.918103000013616,
+        "symbols_per_second_median": 45822.59029449607,
+        "latency_to_airtime_ratio": 41.90073035287616
+      },
+      "device_resident_io_binding": {
+        "mean_ms": 10.816941444001259,
+        "median_ms": 10.773997000001145,
+        "p95_ms": 11.002913399983072,
+        "min_ms": 10.572946000024785,
+        "max_ms": 13.663630999985799,
+        "symbols_per_second_median": 47336.19287251944,
+        "latency_to_airtime_ratio": 40.56092988235725,
+        "prediction_mismatches_vs_matlab": 0
+      }
+    },
+    {
+      "variant": "fp16_fixed",
+      "precision": "fp16",
+      "dynamic_batch": false,
+      "model": "/home/orinnano/Desktop/ORIN/orin_professor_receiver_e2e/baseband_deployment/artifacts/baseband_lstm_v3_latency1_full/python_export/model_fp16.onnx",
+      "provider": "TensorrtExecutionProvider",
+      "batch_size": 1,
+      "status": "ok",
+      "provider_chain": [
+        "TensorrtExecutionProvider",
+        "CUDAExecutionProvider",
+        "CPUExecutionProvider"
+      ],
+      "session_creation_seconds": 9.676333151999984,
+      "input_shape": [
+        1,
+        510,
+        48
+      ],
+      "prediction_mismatches_vs_matlab": 0,
+      "max_probability_abs_error_vs_matlab": 0.0013421177864074707,
+      "ser": 0.021568627450980392,
+      "total_symbols": 510,
+      "batch_air_time_ms": 0.265625,
+      "node_provider_counts": {
+        "TensorrtExecutionProvider": 1
+      },
+      "blocking_session_run": {
+        "mean_ms": 6.913686594003821,
+        "median_ms": 6.84769700006882,
+        "p95_ms": 7.273665100069593,
+        "min_ms": 6.753755999966415,
+        "max_ms": 7.694651000065278,
+        "symbols_per_second_median": 74477.59443720632,
+        "latency_to_airtime_ratio": 25.779565176729676
+      },
+      "device_resident_io_binding": {
+        "mean_ms": 6.672821072001398,
+        "median_ms": 6.649255500008167,
+        "p95_ms": 6.963888200004931,
+        "min_ms": 5.8736369999223825,
+        "max_ms": 7.480431999965731,
+        "symbols_per_second_median": 76700.31629847486,
+        "latency_to_airtime_ratio": 25.032491294148393,
+        "prediction_mismatches_vs_matlab": 0
+      }
+    },
+    {
+      "variant": "fp32_dynamic_batch",
+      "precision": "fp32",
+      "dynamic_batch": true,
+      "model": "/home/orinnano/Desktop/ORIN/orin_professor_receiver_e2e/baseband_deployment/artifacts/baseband_lstm_v3_latency1_full/python_export/model_batch.onnx",
+      "provider": "CPUExecutionProvider",
+      "batch_size": 1,
+      "status": "ok",
+      "provider_chain": [
+        "CPUExecutionProvider"
+      ],
+      "session_creation_seconds": 0.060417705999952886,
+      "input_shape": [
+        1,
+        510,
+        48
+      ],
+      "prediction_mismatches_vs_matlab": 0,
+      "max_probability_abs_error_vs_matlab": 2.682209014892578e-07,
+      "ser": 0.021568627450980392,
+      "total_symbols": 510,
+      "batch_air_time_ms": 0.265625,
+      "node_provider_counts": {
+        "CPUExecutionProvider": 16
+      },
+      "blocking_session_run": {
+        "mean_ms": 0.9586117799979093,
+        "median_ms": 0.9489749999715968,
+        "p95_ms": 0.9808041999633587,
+        "min_ms": 0.930590000052689,
+        "max_ms": 2.4365460000126404,
+        "symbols_per_second_median": 537421.9552836107,
+        "latency_to_airtime_ratio": 3.572611764598953
+      }
+    },
+    {
+      "variant": "fp32_dynamic_batch",
+      "precision": "fp32",
+      "dynamic_batch": true,
+      "model": "/home/orinnano/Desktop/ORIN/orin_professor_receiver_e2e/baseband_deployment/artifacts/baseband_lstm_v3_latency1_full/python_export/model_batch.onnx",
+      "provider": "CPUExecutionProvider",
+      "batch_size": 2,
+      "status": "ok",
+      "provider_chain": [
+        "CPUExecutionProvider"
+      ],
+      "session_creation_seconds": 0.005565041999943787,
+      "input_shape": [
+        2,
+        510,
+        48
+      ],
+      "prediction_mismatches_vs_matlab": 0,
+      "max_probability_abs_error_vs_matlab": 2.682209014892578e-07,
+      "ser": 0.021568627450980392,
+      "total_symbols": 1020,
+      "batch_air_time_ms": 0.53125,
+      "node_provider_counts": {
+        "CPUExecutionProvider": 16
+      },
+      "blocking_session_run": {
+        "mean_ms": 1.2019952480002303,
+        "median_ms": 1.1946394999995391,
+        "p95_ms": 1.2219417999688176,
+        "min_ms": 1.1380270000245218,
+        "max_ms": 2.133486000047924,
+        "symbols_per_second_median": 853814.058551047,
+        "latency_to_airtime_ratio": 2.2487331764697207
+      }
+    },
+    {
+      "variant": "fp32_dynamic_batch",
+      "precision": "fp32",
+      "dynamic_batch": true,
+      "model": "/home/orinnano/Desktop/ORIN/orin_professor_receiver_e2e/baseband_deployment/artifacts/baseband_lstm_v3_latency1_full/python_export/model_batch.onnx",
+      "provider": "CPUExecutionProvider",
+      "batch_size": 4,
+      "status": "ok",
+      "provider_chain": [
+        "CPUExecutionProvider"
+      ],
+      "session_creation_seconds": 0.007121594999944136,
+      "input_shape": [
+        4,
+        510,
+        48
+      ],
+      "prediction_mismatches_vs_matlab": 0,
+      "max_probability_abs_error_vs_matlab": 2.682209014892578e-07,
+      "ser": 0.021568627450980392,
+      "total_symbols": 2040,
+      "batch_air_time_ms": 1.0625,
+      "node_provider_counts": {
+        "CPUExecutionProvider": 16
+      },
+      "blocking_session_run": {
+        "mean_ms": 1.7579587500013076,
+        "median_ms": 1.6496460000325897,
+        "p95_ms": 1.8564904000299973,
+        "min_ms": 1.6100909999750002,
+        "max_ms": 8.6059180000575,
+        "symbols_per_second_median": 1236628.949459277,
+        "latency_to_airtime_ratio": 1.5526080000306726
+      }
+    },
+    {
+      "variant": "fp32_dynamic_batch",
+      "precision": "fp32",
+      "dynamic_batch": true,
+      "model": "/home/orinnano/Desktop/ORIN/orin_professor_receiver_e2e/baseband_deployment/artifacts/baseband_lstm_v3_latency1_full/python_export/model_batch.onnx",
+      "provider": "CPUExecutionProvider",
+      "batch_size": 8,
+      "status": "ok",
+      "provider_chain": [
+        "CPUExecutionProvider"
+      ],
+      "session_creation_seconds": 0.006046964000006483,
+      "input_shape": [
+        8,
+        510,
+        48
+      ],
+      "prediction_mismatches_vs_matlab": 0,
+      "max_probability_abs_error_vs_matlab": 2.682209014892578e-07,
+      "ser": 0.021568627450980392,
+      "total_symbols": 4080,
+      "batch_air_time_ms": 2.125,
+      "node_provider_counts": {
+        "CPUExecutionProvider": 16
+      },
+      "blocking_session_run": {
+        "mean_ms": 3.07247898200103,
+        "median_ms": 2.949636999971972,
+        "p95_ms": 3.4893866999766474,
+        "min_ms": 2.8936649999877773,
+        "max_ms": 8.551675000035175,
+        "symbols_per_second_median": 1383221.0539936845,
+        "latency_to_airtime_ratio": 1.3880644705750456
+      }
+    },
+    {
+      "variant": "fp32_dynamic_batch",
+      "precision": "fp32",
+      "dynamic_batch": true,
+      "model": "/home/orinnano/Desktop/ORIN/orin_professor_receiver_e2e/baseband_deployment/artifacts/baseband_lstm_v3_latency1_full/python_export/model_batch.onnx",
+      "provider": "CPUExecutionProvider",
+      "batch_size": 16,
+      "status": "ok",
+      "provider_chain": [
+        "CPUExecutionProvider"
+      ],
+      "session_creation_seconds": 0.005739231000006839,
+      "input_shape": [
+        16,
+        510,
+        48
+      ],
+      "prediction_mismatches_vs_matlab": 0,
+      "max_probability_abs_error_vs_matlab": 2.682209014892578e-07,
+      "ser": 0.021568627450980392,
+      "total_symbols": 8160,
+      "batch_air_time_ms": 4.25,
+      "node_provider_counts": {
+        "CPUExecutionProvider": 16
+      },
+      "blocking_session_run": {
+        "mean_ms": 5.255372581999154,
+        "median_ms": 5.156425999985004,
+        "p95_ms": 5.622509849939661,
+        "min_ms": 5.064596000011079,
+        "max_ms": 11.05658299991319,
+        "symbols_per_second_median": 1582491.438842278,
+        "latency_to_airtime_ratio": 1.2132767058788243
+      }
+    },
+    {
+      "variant": "fp32_dynamic_batch",
+      "precision": "fp32",
+      "dynamic_batch": true,
+      "model": "/home/orinnano/Desktop/ORIN/orin_professor_receiver_e2e/baseband_deployment/artifacts/baseband_lstm_v3_latency1_full/python_export/model_batch.onnx",
+      "provider": "CUDAExecutionProvider",
+      "batch_size": 1,
+      "status": "ok",
+      "provider_chain": [
+        "CUDAExecutionProvider",
+        "CPUExecutionProvider"
+      ],
+      "session_creation_seconds": 0.0170800920000147,
+      "input_shape": [
+        1,
+        510,
+        48
+      ],
+      "prediction_mismatches_vs_matlab": 0,
+      "max_probability_abs_error_vs_matlab": 2.384185791015625e-07,
+      "ser": 0.021568627450980392,
+      "total_symbols": 510,
+      "batch_air_time_ms": 0.265625,
+      "node_provider_counts": {
+        "CPUExecutionProvider": 6,
+        "CUDAExecutionProvider": 9
+      },
+      "blocking_session_run": {
+        "mean_ms": 10.763725015996215,
+        "median_ms": 10.686369999973522,
+        "p95_ms": 11.175191599932077,
+        "min_ms": 10.477318999960517,
+        "max_ms": 13.37847199999942,
+        "symbols_per_second_median": 47724.34418808853,
+        "latency_to_airtime_ratio": 40.23103999990032
+      },
+      "device_resident_io_binding": {
+        "mean_ms": 10.454531994003446,
+        "median_ms": 10.43485699995017,
+        "p95_ms": 10.625294750002467,
+        "min_ms": 10.256030000050487,
+        "max_ms": 12.95585699995172,
+        "symbols_per_second_median": 48874.651564696615,
+        "latency_to_airtime_ratio": 39.28416752922417,
+        "prediction_mismatches_vs_matlab": 0
+      }
+    },
+    {
+      "variant": "fp32_dynamic_batch",
+      "precision": "fp32",
+      "dynamic_batch": true,
+      "model": "/home/orinnano/Desktop/ORIN/orin_professor_receiver_e2e/baseband_deployment/artifacts/baseband_lstm_v3_latency1_full/python_export/model_batch.onnx",
+      "provider": "CUDAExecutionProvider",
+      "batch_size": 2,
+      "status": "ok",
+      "provider_chain": [
+        "CUDAExecutionProvider",
+        "CPUExecutionProvider"
+      ],
+      "session_creation_seconds": 0.015645296000002418,
+      "input_shape": [
+        2,
+        510,
+        48
+      ],
+      "prediction_mismatches_vs_matlab": 0,
+      "max_probability_abs_error_vs_matlab": 3.5762786865234375e-07,
+      "ser": 0.021568627450980392,
+      "total_symbols": 1020,
+      "batch_air_time_ms": 0.53125,
+      "node_provider_counts": {
+        "CPUExecutionProvider": 6,
+        "CUDAExecutionProvider": 9
+      },
+      "blocking_session_run": {
+        "mean_ms": 10.721408283997107,
+        "median_ms": 10.6511970000156,
+        "p95_ms": 10.91369224999994,
+        "min_ms": 10.423211999977866,
+        "max_ms": 13.832982000053562,
+        "symbols_per_second_median": 95763.88456607329,
+        "latency_to_airtime_ratio": 20.049312000029364
+      },
+      "device_resident_io_binding": {
+        "mean_ms": 10.607674828003155,
+        "median_ms": 10.536665500012532,
+        "p95_ms": 10.947406500099532,
+        "min_ms": 10.293417000070804,
+        "max_ms": 14.207674999966002,
+        "symbols_per_second_median": 96804.81932341753,
+        "latency_to_airtime_ratio": 19.833723294141237,
+        "prediction_mismatches_vs_matlab": 0
+      }
+    },
+    {
+      "variant": "fp32_dynamic_batch",
+      "precision": "fp32",
+      "dynamic_batch": true,
+      "model": "/home/orinnano/Desktop/ORIN/orin_professor_receiver_e2e/baseband_deployment/artifacts/baseband_lstm_v3_latency1_full/python_export/model_batch.onnx",
+      "provider": "CUDAExecutionProvider",
+      "batch_size": 4,
+      "status": "ok",
+      "provider_chain": [
+        "CUDAExecutionProvider",
+        "CPUExecutionProvider"
+      ],
+      "session_creation_seconds": 0.015119579999918642,
+      "input_shape": [
+        4,
+        510,
+        48
+      ],
+      "prediction_mismatches_vs_matlab": 0,
+      "max_probability_abs_error_vs_matlab": 3.5762786865234375e-07,
+      "ser": 0.021568627450980392,
+      "total_symbols": 2040,
+      "batch_air_time_ms": 1.0625,
+      "node_provider_counts": {
+        "CPUExecutionProvider": 6,
+        "CUDAExecutionProvider": 9
+      },
+      "blocking_session_run": {
+        "mean_ms": 10.829078802004915,
+        "median_ms": 10.728221000022131,
+        "p95_ms": 11.297664749997693,
+        "min_ms": 10.527615000000878,
+        "max_ms": 14.752328999975362,
+        "symbols_per_second_median": 190152.68235020436,
+        "latency_to_airtime_ratio": 10.097149176491417
+      },
+      "device_resident_io_binding": {
+        "mean_ms": 10.553676108002946,
+        "median_ms": 10.51382550008384,
+        "p95_ms": 10.907224550027195,
+        "min_ms": 10.109542000009242,
+        "max_ms": 14.056185999947957,
+        "symbols_per_second_median": 194030.231905954,
+        "latency_to_airtime_ratio": 9.895365176549497,
+        "prediction_mismatches_vs_matlab": 0
+      }
+    },
+    {
+      "variant": "fp32_dynamic_batch",
+      "precision": "fp32",
+      "dynamic_batch": true,
+      "model": "/home/orinnano/Desktop/ORIN/orin_professor_receiver_e2e/baseband_deployment/artifacts/baseband_lstm_v3_latency1_full/python_export/model_batch.onnx",
+      "provider": "CUDAExecutionProvider",
+      "batch_size": 8,
+      "status": "ok",
+      "provider_chain": [
+        "CUDAExecutionProvider",
+        "CPUExecutionProvider"
+      ],
+      "session_creation_seconds": 0.01663889899998594,
+      "input_shape": [
+        8,
+        510,
+        48
+      ],
+      "prediction_mismatches_vs_matlab": 0,
+      "max_probability_abs_error_vs_matlab": 3.5762786865234375e-07,
+      "ser": 0.021568627450980392,
+      "total_symbols": 4080,
+      "batch_air_time_ms": 2.125,
+      "node_provider_counts": {
+        "CPUExecutionProvider": 6,
+        "CUDAExecutionProvider": 9
+      },
+      "blocking_session_run": {
+        "mean_ms": 11.20582982600331,
+        "median_ms": 11.152849999973569,
+        "p95_ms": 11.563382149950028,
+        "min_ms": 10.764438000023802,
+        "max_ms": 14.925020000077893,
+        "symbols_per_second_median": 365825.7754752973,
+        "latency_to_airtime_ratio": 5.248399999987562
+      },
+      "device_resident_io_binding": {
+        "mean_ms": 10.507376571996929,
+        "median_ms": 10.46147949995202,
+        "p95_ms": 10.8185468500551,
+        "min_ms": 10.08186800004296,
+        "max_ms": 14.92685299990626,
+        "symbols_per_second_median": 390002.1980656476,
+        "latency_to_airtime_ratio": 4.92304917644801,
+        "prediction_mismatches_vs_matlab": 0
+      }
+    },
+    {
+      "variant": "fp32_dynamic_batch",
+      "precision": "fp32",
+      "dynamic_batch": true,
+      "model": "/home/orinnano/Desktop/ORIN/orin_professor_receiver_e2e/baseband_deployment/artifacts/baseband_lstm_v3_latency1_full/python_export/model_batch.onnx",
+      "provider": "CUDAExecutionProvider",
+      "batch_size": 16,
+      "status": "ok",
+      "provider_chain": [
+        "CUDAExecutionProvider",
+        "CPUExecutionProvider"
+      ],
+      "session_creation_seconds": 0.014456069000061689,
+      "input_shape": [
+        16,
+        510,
+        48
+      ],
+      "prediction_mismatches_vs_matlab": 0,
+      "max_probability_abs_error_vs_matlab": 3.5762786865234375e-07,
+      "ser": 0.021568627450980392,
+      "total_symbols": 8160,
+      "batch_air_time_ms": 4.25,
+      "node_provider_counts": {
+        "CPUExecutionProvider": 6,
+        "CUDAExecutionProvider": 9
+      },
+      "blocking_session_run": {
+        "mean_ms": 11.925049737996233,
+        "median_ms": 11.83418749997145,
+        "p95_ms": 12.337719049980933,
+        "min_ms": 11.394188000053873,
+        "max_ms": 15.740607999987333,
+        "symbols_per_second_median": 689527.6925449835,
+        "latency_to_airtime_ratio": 2.784514705875635
+      },
+      "device_resident_io_binding": {
+        "mean_ms": 10.868864596000549,
+        "median_ms": 10.814774999971632,
+        "p95_ms": 11.131717400024852,
+        "min_ms": 10.542195000084575,
+        "max_ms": 15.03288500009603,
+        "symbols_per_second_median": 754523.3257299763,
+        "latency_to_airtime_ratio": 2.544652941169796,
+        "prediction_mismatches_vs_matlab": 0
+      }
+    },
+    {
+      "variant": "fp32_dynamic_batch",
+      "precision": "fp32",
+      "dynamic_batch": true,
+      "model": "/home/orinnano/Desktop/ORIN/orin_professor_receiver_e2e/baseband_deployment/artifacts/baseband_lstm_v3_latency1_full/python_export/model_batch.onnx",
+      "provider": "TensorrtExecutionProvider",
+      "batch_size": 1,
+      "status": "ok",
+      "provider_chain": [
+        "TensorrtExecutionProvider",
+        "CUDAExecutionProvider",
+        "CPUExecutionProvider"
+      ],
+      "session_creation_seconds": 0.06305297299991253,
+      "input_shape": [
+        1,
+        510,
+        48
+      ],
+      "prediction_mismatches_vs_matlab": 0,
+      "max_probability_abs_error_vs_matlab": 2.384185791015625e-07,
+      "ser": 0.021568627450980392,
+      "total_symbols": 510,
+      "batch_air_time_ms": 0.265625,
+      "node_provider_counts": {
+        "TensorrtExecutionProvider": 1
+      },
+      "blocking_session_run": {
+        "mean_ms": 8.588757058003466,
+        "median_ms": 8.46165050000991,
+        "p95_ms": 9.087509750014533,
+        "min_ms": 8.321945000034248,
+        "max_ms": 14.275653000026978,
+        "symbols_per_second_median": 60271.92921752118,
+        "latency_to_airtime_ratio": 31.855625411802013
+      },
+      "device_resident_io_binding": {
+        "mean_ms": 8.310652516002392,
+        "median_ms": 8.21414500001083,
+        "p95_ms": 8.56269359994144,
+        "min_ms": 8.134605000009287,
+        "max_ms": 9.033516999920721,
+        "symbols_per_second_median": 62088.02011643665,
+        "latency_to_airtime_ratio": 30.923840000040773,
+        "prediction_mismatches_vs_matlab": 0
+      }
+    },
+    {
+      "variant": "fp32_dynamic_batch",
+      "precision": "fp32",
+      "dynamic_batch": true,
+      "model": "/home/orinnano/Desktop/ORIN/orin_professor_receiver_e2e/baseband_deployment/artifacts/baseband_lstm_v3_latency1_full/python_export/model_batch.onnx",
+      "provider": "TensorrtExecutionProvider",
+      "batch_size": 2,
+      "status": "ok",
+      "provider_chain": [
+        "TensorrtExecutionProvider",
+        "CUDAExecutionProvider",
+        "CPUExecutionProvider"
+      ],
+      "session_creation_seconds": 0.02978283000004467,
+      "input_shape": [
+        2,
+        510,
+        48
+      ],
+      "prediction_mismatches_vs_matlab": 0,
+      "max_probability_abs_error_vs_matlab": 2.980232238769531e-07,
+      "ser": 0.021568627450980392,
+      "total_symbols": 1020,
+      "batch_air_time_ms": 0.53125,
+      "node_provider_counts": {
+        "TensorrtExecutionProvider": 1
+      },
+      "blocking_session_run": {
+        "mean_ms": 11.618139294002958,
+        "median_ms": 11.485635999918031,
+        "p95_ms": 12.059691449962884,
+        "min_ms": 10.793042000045716,
+        "max_ms": 17.357487000026595,
+        "symbols_per_second_median": 88806.57544843659,
+        "latency_to_airtime_ratio": 21.62002070572806
+      },
+      "device_resident_io_binding": {
+        "mean_ms": 11.335061261997453,
+        "median_ms": 11.271606499974496,
+        "p95_ms": 11.57199434998688,
+        "min_ms": 11.188943999968615,
+        "max_ms": 11.931175000086114,
+        "symbols_per_second_median": 90492.86807539883,
+        "latency_to_airtime_ratio": 21.217141647010816,
+        "prediction_mismatches_vs_matlab": 0
+      }
+    },
+    {
+      "variant": "fp32_dynamic_batch",
+      "precision": "fp32",
+      "dynamic_batch": true,
+      "model": "/home/orinnano/Desktop/ORIN/orin_professor_receiver_e2e/baseband_deployment/artifacts/baseband_lstm_v3_latency1_full/python_export/model_batch.onnx",
+      "provider": "TensorrtExecutionProvider",
+      "batch_size": 4,
+      "status": "ok",
+      "provider_chain": [
+        "TensorrtExecutionProvider",
+        "CUDAExecutionProvider",
+        "CPUExecutionProvider"
+      ],
+      "session_creation_seconds": 0.027136253999969995,
+      "input_shape": [
+        4,
+        510,
+        48
+      ],
+      "prediction_mismatches_vs_matlab": 0,
+      "max_probability_abs_error_vs_matlab": 2.980232238769531e-07,
+      "ser": 0.021568627450980392,
+      "total_symbols": 2040,
+      "batch_air_time_ms": 1.0625,
+      "node_provider_counts": {
+        "TensorrtExecutionProvider": 1
+      },
+      "blocking_session_run": {
+        "mean_ms": 11.77004994399772,
+        "median_ms": 11.606515499977377,
+        "p95_ms": 12.23214250003366,
+        "min_ms": 11.485003000075267,
+        "max_ms": 17.49657899995327,
+        "symbols_per_second_median": 175763.34602783897,
+        "latency_to_airtime_ratio": 10.923779294096354
+      },
+      "device_resident_io_binding": {
+        "mean_ms": 11.367039904004514,
+        "median_ms": 11.33976049999319,
+        "p95_ms": 11.687993399971218,
+        "min_ms": 10.044993000065006,
+        "max_ms": 12.421776999985923,
+        "symbols_per_second_median": 179897.9793269201,
+        "latency_to_airtime_ratio": 10.672715764699474,
+        "prediction_mismatches_vs_matlab": 0
+      }
+    },
+    {
+      "variant": "fp32_dynamic_batch",
+      "precision": "fp32",
+      "dynamic_batch": true,
+      "model": "/home/orinnano/Desktop/ORIN/orin_professor_receiver_e2e/baseband_deployment/artifacts/baseband_lstm_v3_latency1_full/python_export/model_batch.onnx",
+      "provider": "TensorrtExecutionProvider",
+      "batch_size": 8,
+      "status": "ok",
+      "provider_chain": [
+        "TensorrtExecutionProvider",
+        "CUDAExecutionProvider",
+        "CPUExecutionProvider"
+      ],
+      "session_creation_seconds": 0.022871889000043666,
+      "input_shape": [
+        8,
+        510,
+        48
+      ],
+      "prediction_mismatches_vs_matlab": 0,
+      "max_probability_abs_error_vs_matlab": 2.980232238769531e-07,
+      "ser": 0.021568627450980392,
+      "total_symbols": 4080,
+      "batch_air_time_ms": 2.125,
+      "node_provider_counts": {
+        "TensorrtExecutionProvider": 1
+      },
+      "blocking_session_run": {
+        "mean_ms": 12.062629294002363,
+        "median_ms": 11.914942000032624,
+        "p95_ms": 12.489048650019186,
+        "min_ms": 11.757793999890964,
+        "max_ms": 16.7303839999704,
+        "symbols_per_second_median": 342427.1809286884,
+        "latency_to_airtime_ratio": 5.607031529427117
+      },
+      "device_resident_io_binding": {
+        "mean_ms": 11.637878215998398,
+        "median_ms": 11.530018500025108,
+        "p95_ms": 12.078028599967183,
+        "min_ms": 11.439660000064578,
+        "max_ms": 12.918232000060925,
+        "symbols_per_second_median": 353858.92919348873,
+        "latency_to_airtime_ratio": 5.425891058835345,
+        "prediction_mismatches_vs_matlab": 0
+      }
+    },
+    {
+      "variant": "fp32_dynamic_batch",
+      "precision": "fp32",
+      "dynamic_batch": true,
+      "model": "/home/orinnano/Desktop/ORIN/orin_professor_receiver_e2e/baseband_deployment/artifacts/baseband_lstm_v3_latency1_full/python_export/model_batch.onnx",
+      "provider": "TensorrtExecutionProvider",
+      "batch_size": 16,
+      "status": "ok",
+      "provider_chain": [
+        "TensorrtExecutionProvider",
+        "CUDAExecutionProvider",
+        "CPUExecutionProvider"
+      ],
+      "session_creation_seconds": 0.025654598000073747,
+      "input_shape": [
+        16,
+        510,
+        48
+      ],
+      "prediction_mismatches_vs_matlab": 0,
+      "max_probability_abs_error_vs_matlab": 2.980232238769531e-07,
+      "ser": 0.021568627450980392,
+      "total_symbols": 8160,
+      "batch_air_time_ms": 4.25,
+      "node_provider_counts": {
+        "TensorrtExecutionProvider": 1
+      },
+      "blocking_session_run": {
+        "mean_ms": 15.500645556001473,
+        "median_ms": 15.383313499967244,
+        "p95_ms": 15.988626849895125,
+        "min_ms": 13.725591000024906,
+        "max_ms": 19.332437000002756,
+        "symbols_per_second_median": 530444.8875736281,
+        "latency_to_airtime_ratio": 3.619603176462881
+      },
+      "device_resident_io_binding": {
+        "mean_ms": 14.780590676000202,
+        "median_ms": 14.699087499991492,
+        "p95_ms": 15.25453220002646,
+        "min_ms": 13.529416999972455,
+        "max_ms": 15.60563500004264,
+        "symbols_per_second_median": 555136.5008205253,
+        "latency_to_airtime_ratio": 3.4586088235274097,
+        "prediction_mismatches_vs_matlab": 0
+      }
+    },
+    {
+      "variant": "fp16_dynamic_batch",
+      "precision": "fp16",
+      "dynamic_batch": true,
+      "model": "/home/orinnano/Desktop/ORIN/orin_professor_receiver_e2e/baseband_deployment/artifacts/baseband_lstm_v3_latency1_full/python_export/model_batch_fp16.onnx",
+      "provider": "CPUExecutionProvider",
+      "batch_size": 1,
+      "status": "ok",
+      "provider_chain": [
+        "CPUExecutionProvider"
+      ],
+      "session_creation_seconds": 0.016188013999908435,
+      "input_shape": [
+        1,
+        510,
+        48
+      ],
+      "prediction_mismatches_vs_matlab": 0,
+      "max_probability_abs_error_vs_matlab": 0.0009224116802215576,
+      "ser": 0.021568627450980392,
+      "total_symbols": 510,
+      "batch_air_time_ms": 0.265625,
+      "node_provider_counts": {
+        "CPUExecutionProvider": 33
+      },
+      "blocking_session_run": {
+        "mean_ms": 1.0698057660015365,
+        "median_ms": 1.063918999989255,
+        "p95_ms": 1.0968650499648902,
+        "min_ms": 1.0473419999925682,
+        "max_ms": 1.3953360000868997,
+        "symbols_per_second_median": 479359.80089193885,
+        "latency_to_airtime_ratio": 4.005342117606608
+      }
+    },
+    {
+      "variant": "fp16_dynamic_batch",
+      "precision": "fp16",
+      "dynamic_batch": true,
+      "model": "/home/orinnano/Desktop/ORIN/orin_professor_receiver_e2e/baseband_deployment/artifacts/baseband_lstm_v3_latency1_full/python_export/model_batch_fp16.onnx",
+      "provider": "CPUExecutionProvider",
+      "batch_size": 2,
+      "status": "ok",
+      "provider_chain": [
+        "CPUExecutionProvider"
+      ],
+      "session_creation_seconds": 0.009660618999987491,
+      "input_shape": [
+        2,
+        510,
+        48
+      ],
+      "prediction_mismatches_vs_matlab": 0,
+      "max_probability_abs_error_vs_matlab": 0.0009224116802215576,
+      "ser": 0.021568627450980392,
+      "total_symbols": 1020,
+      "batch_air_time_ms": 0.53125,
+      "node_provider_counts": {
+        "CPUExecutionProvider": 33
+      },
+      "blocking_session_run": {
+        "mean_ms": 1.4560523820041453,
+        "median_ms": 1.4356419999899117,
+        "p95_ms": 1.480718650032031,
+        "min_ms": 1.4101210000490028,
+        "max_ms": 7.275323000044409,
+        "symbols_per_second_median": 710483.5328077386,
+        "latency_to_airtime_ratio": 2.7023849411574807
+      }
+    },
+    {
+      "variant": "fp16_dynamic_batch",
+      "precision": "fp16",
+      "dynamic_batch": true,
+      "model": "/home/orinnano/Desktop/ORIN/orin_professor_receiver_e2e/baseband_deployment/artifacts/baseband_lstm_v3_latency1_full/python_export/model_batch_fp16.onnx",
+      "provider": "CPUExecutionProvider",
+      "batch_size": 4,
+      "status": "ok",
+      "provider_chain": [
+        "CPUExecutionProvider"
+      ],
+      "session_creation_seconds": 0.009569220999992467,
+      "input_shape": [
+        4,
+        510,
+        48
+      ],
+      "prediction_mismatches_vs_matlab": 0,
+      "max_probability_abs_error_vs_matlab": 0.0009224116802215576,
+      "ser": 0.021568627450980392,
+      "total_symbols": 2040,
+      "batch_air_time_ms": 1.0625,
+      "node_provider_counts": {
+        "CPUExecutionProvider": 33
+      },
+      "blocking_session_run": {
+        "mean_ms": 2.1959784560015123,
+        "median_ms": 2.144990999966012,
+        "p95_ms": 2.292301200026259,
+        "min_ms": 2.1065240000552876,
+        "max_ms": 7.278779000102986,
+        "symbols_per_second_median": 951052.941495943,
+        "latency_to_airtime_ratio": 2.018815058791541
+      }
+    },
+    {
+      "variant": "fp16_dynamic_batch",
+      "precision": "fp16",
+      "dynamic_batch": true,
+      "model": "/home/orinnano/Desktop/ORIN/orin_professor_receiver_e2e/baseband_deployment/artifacts/baseband_lstm_v3_latency1_full/python_export/model_batch_fp16.onnx",
+      "provider": "CPUExecutionProvider",
+      "batch_size": 8,
+      "status": "ok",
+      "provider_chain": [
+        "CPUExecutionProvider"
+      ],
+      "session_creation_seconds": 0.010017958000048566,
+      "input_shape": [
+        8,
+        510,
+        48
+      ],
+      "prediction_mismatches_vs_matlab": 0,
+      "max_probability_abs_error_vs_matlab": 0.0009224116802215576,
+      "ser": 0.021568627450980392,
+      "total_symbols": 4080,
+      "batch_air_time_ms": 2.125,
+      "node_provider_counts": {
+        "CPUExecutionProvider": 33
+      },
+      "blocking_session_run": {
+        "mean_ms": 3.798889773996052,
+        "median_ms": 3.73786100004736,
+        "p95_ms": 3.967496299924277,
+        "min_ms": 3.6786399999755304,
+        "max_ms": 8.13269799994032,
+        "symbols_per_second_median": 1091533.3662616948,
+        "latency_to_airtime_ratio": 1.758993411786993
+      }
+    },
+    {
+      "variant": "fp16_dynamic_batch",
+      "precision": "fp16",
+      "dynamic_batch": true,
+      "model": "/home/orinnano/Desktop/ORIN/orin_professor_receiver_e2e/baseband_deployment/artifacts/baseband_lstm_v3_latency1_full/python_export/model_batch_fp16.onnx",
+      "provider": "CPUExecutionProvider",
+      "batch_size": 16,
+      "status": "ok",
+      "provider_chain": [
+        "CPUExecutionProvider"
+      ],
+      "session_creation_seconds": 0.00999610099995607,
+      "input_shape": [
+        16,
+        510,
+        48
+      ],
+      "prediction_mismatches_vs_matlab": 0,
+      "max_probability_abs_error_vs_matlab": 0.0009224116802215576,
+      "ser": 0.021568627450980392,
+      "total_symbols": 8160,
+      "batch_air_time_ms": 4.25,
+      "node_provider_counts": {
+        "CPUExecutionProvider": 33
+      },
+      "blocking_session_run": {
+        "mean_ms": 7.236722497999608,
+        "median_ms": 6.840875000023061,
+        "p95_ms": 10.333343850072648,
+        "min_ms": 6.722003000049881,
+        "max_ms": 16.20043299999452,
+        "symbols_per_second_median": 1192829.864596633,
+        "latency_to_airtime_ratio": 1.6096176470642496
+      }
+    },
+    {
+      "variant": "fp16_dynamic_batch",
+      "precision": "fp16",
+      "dynamic_batch": true,
+      "model": "/home/orinnano/Desktop/ORIN/orin_professor_receiver_e2e/baseband_deployment/artifacts/baseband_lstm_v3_latency1_full/python_export/model_batch_fp16.onnx",
+      "provider": "CUDAExecutionProvider",
+      "batch_size": 1,
+      "status": "ok",
+      "provider_chain": [
+        "CUDAExecutionProvider",
+        "CPUExecutionProvider"
+      ],
+      "session_creation_seconds": 0.016624655999976312,
+      "input_shape": [
+        1,
+        510,
+        48
+      ],
+      "prediction_mismatches_vs_matlab": 0,
+      "max_probability_abs_error_vs_matlab": 0.0012859702110290527,
+      "ser": 0.021568627450980392,
+      "total_symbols": 510,
+      "batch_air_time_ms": 0.265625,
+      "node_provider_counts": {
+        "CPUExecutionProvider": 6,
+        "CUDAExecutionProvider": 11
+      },
+      "blocking_session_run": {
+        "mean_ms": 11.231486273998826,
+        "median_ms": 11.193998000010197,
+        "p95_ms": 11.603628950035727,
+        "min_ms": 10.767998999995143,
+        "max_ms": 14.957332999983919,
+        "symbols_per_second_median": 45560.129633714016,
+        "latency_to_airtime_ratio": 42.14211011768545
+      },
+      "device_resident_io_binding": {
+        "mean_ms": 11.040378986002452,
+        "median_ms": 11.042852000002767,
+        "p95_ms": 11.34657320008614,
+        "min_ms": 10.667224000030728,
+        "max_ms": 11.760680000065804,
+        "symbols_per_second_median": 46183.721379211835,
+        "latency_to_airtime_ratio": 41.57308988236336,
+        "prediction_mismatches_vs_matlab": 0
+      }
+    },
+    {
+      "variant": "fp16_dynamic_batch",
+      "precision": "fp16",
+      "dynamic_batch": true,
+      "model": "/home/orinnano/Desktop/ORIN/orin_professor_receiver_e2e/baseband_deployment/artifacts/baseband_lstm_v3_latency1_full/python_export/model_batch_fp16.onnx",
+      "provider": "CUDAExecutionProvider",
+      "batch_size": 2,
+      "status": "ok",
+      "provider_chain": [
+        "CUDAExecutionProvider",
+        "CPUExecutionProvider"
+      ],
+      "session_creation_seconds": 0.017466000000013082,
+      "input_shape": [
+        2,
+        510,
+        48
+      ],
+      "prediction_mismatches_vs_matlab": 0,
+      "max_probability_abs_error_vs_matlab": 0.0012859702110290527,
+      "ser": 0.021568627450980392,
+      "total_symbols": 1020,
+      "batch_air_time_ms": 0.53125,
+      "node_provider_counts": {
+        "CPUExecutionProvider": 6,
+        "CUDAExecutionProvider": 11
+      },
+      "blocking_session_run": {
+        "mean_ms": 12.23317800999962,
+        "median_ms": 12.175560000059704,
+        "p95_ms": 12.425512400074012,
+        "min_ms": 11.956791999978122,
+        "max_ms": 14.448399999992034,
+        "symbols_per_second_median": 83774.38080835693,
+        "latency_to_airtime_ratio": 22.91870117658297
+      },
+      "device_resident_io_binding": {
+        "mean_ms": 11.924141795995183,
+        "median_ms": 11.881123000023308,
+        "p95_ms": 12.127989700002216,
+        "min_ms": 11.659202000032565,
+        "max_ms": 14.063859999964734,
+        "symbols_per_second_median": 85850.47053195216,
+        "latency_to_airtime_ratio": 22.364466823573284,
+        "prediction_mismatches_vs_matlab": 0
+      }
+    },
+    {
+      "variant": "fp16_dynamic_batch",
+      "precision": "fp16",
+      "dynamic_batch": true,
+      "model": "/home/orinnano/Desktop/ORIN/orin_professor_receiver_e2e/baseband_deployment/artifacts/baseband_lstm_v3_latency1_full/python_export/model_batch_fp16.onnx",
+      "provider": "CUDAExecutionProvider",
+      "batch_size": 4,
+      "status": "ok",
+      "provider_chain": [
+        "CUDAExecutionProvider",
+        "CPUExecutionProvider"
+      ],
+      "session_creation_seconds": 0.018249228000058793,
+      "input_shape": [
+        4,
+        510,
+        48
+      ],
+      "prediction_mismatches_vs_matlab": 0,
+      "max_probability_abs_error_vs_matlab": 0.0012859702110290527,
+      "ser": 0.021568627450980392,
+      "total_symbols": 2040,
+      "batch_air_time_ms": 1.0625,
+      "node_provider_counts": {
+        "CPUExecutionProvider": 6,
+        "CUDAExecutionProvider": 11
+      },
+      "blocking_session_run": {
+        "mean_ms": 12.396014180001885,
+        "median_ms": 12.325203499983672,
+        "p95_ms": 12.638886200045363,
+        "min_ms": 12.117347999947015,
+        "max_ms": 14.879409999934978,
+        "symbols_per_second_median": 165514.5085436279,
+        "latency_to_airtime_ratio": 11.600191529396398
+      },
+      "device_resident_io_binding": {
+        "mean_ms": 12.151730089995453,
+        "median_ms": 12.118901000008009,
+        "p95_ms": 12.459621350001271,
+        "min_ms": 11.755082000036055,
+        "max_ms": 14.861200999916946,
+        "symbols_per_second_median": 168332.09545969983,
+        "latency_to_airtime_ratio": 11.406024470595773,
+        "prediction_mismatches_vs_matlab": 0
+      }
+    },
+    {
+      "variant": "fp16_dynamic_batch",
+      "precision": "fp16",
+      "dynamic_batch": true,
+      "model": "/home/orinnano/Desktop/ORIN/orin_professor_receiver_e2e/baseband_deployment/artifacts/baseband_lstm_v3_latency1_full/python_export/model_batch_fp16.onnx",
+      "provider": "CUDAExecutionProvider",
+      "batch_size": 8,
+      "status": "ok",
+      "provider_chain": [
+        "CUDAExecutionProvider",
+        "CPUExecutionProvider"
+      ],
+      "session_creation_seconds": 0.01603335199990852,
+      "input_shape": [
+        8,
+        510,
+        48
+      ],
+      "prediction_mismatches_vs_matlab": 0,
+      "max_probability_abs_error_vs_matlab": 0.0012859702110290527,
+      "ser": 0.021568627450980392,
+      "total_symbols": 4080,
+      "batch_air_time_ms": 2.125,
+      "node_provider_counts": {
+        "CPUExecutionProvider": 6,
+        "CUDAExecutionProvider": 11
+      },
+      "blocking_session_run": {
+        "mean_ms": 12.792788014001871,
+        "median_ms": 12.756388499951754,
+        "p95_ms": 13.128550400034555,
+        "min_ms": 12.31473999996524,
+        "max_ms": 15.446043999986614,
+        "symbols_per_second_median": 319839.74147662806,
+        "latency_to_airtime_ratio": 6.003006352918472
+      },
+      "device_resident_io_binding": {
+        "mean_ms": 12.467565859999468,
+        "median_ms": 12.23401400000057,
+        "p95_ms": 13.534522999969996,
+        "min_ms": 11.727719999953479,
+        "max_ms": 21.506464000026426,
+        "symbols_per_second_median": 333496.4305255666,
+        "latency_to_airtime_ratio": 5.757183058823798,
+        "prediction_mismatches_vs_matlab": 0
+      }
+    },
+    {
+      "variant": "fp16_dynamic_batch",
+      "precision": "fp16",
+      "dynamic_batch": true,
+      "model": "/home/orinnano/Desktop/ORIN/orin_professor_receiver_e2e/baseband_deployment/artifacts/baseband_lstm_v3_latency1_full/python_export/model_batch_fp16.onnx",
+      "provider": "CUDAExecutionProvider",
+      "batch_size": 16,
+      "status": "ok",
+      "provider_chain": [
+        "CUDAExecutionProvider",
+        "CPUExecutionProvider"
+      ],
+      "session_creation_seconds": 0.017033330999993268,
+      "input_shape": [
+        16,
+        510,
+        48
+      ],
+      "prediction_mismatches_vs_matlab": 0,
+      "max_probability_abs_error_vs_matlab": 0.0012859702110290527,
+      "ser": 0.021568627450980392,
+      "total_symbols": 8160,
+      "batch_air_time_ms": 4.25,
+      "node_provider_counts": {
+        "CPUExecutionProvider": 6,
+        "CUDAExecutionProvider": 11
+      },
+      "blocking_session_run": {
+        "mean_ms": 13.350190599998996,
+        "median_ms": 13.082397499999843,
+        "p95_ms": 14.696843450025199,
+        "min_ms": 12.659566000024824,
+        "max_ms": 21.51523299994551,
+        "symbols_per_second_median": 623738.8827239119,
+        "latency_to_airtime_ratio": 3.078211176470551
+      },
+      "device_resident_io_binding": {
+        "mean_ms": 12.09347780999883,
+        "median_ms": 12.021470500030773,
+        "p95_ms": 12.377989849989035,
+        "min_ms": 11.722856999995201,
+        "max_ms": 20.660609000060504,
+        "symbols_per_second_median": 678785.5113048867,
+        "latency_to_airtime_ratio": 2.828581294124888,
+        "prediction_mismatches_vs_matlab": 0
+      }
+    },
+    {
+      "variant": "fp16_dynamic_batch",
+      "precision": "fp16",
+      "dynamic_batch": true,
+      "model": "/home/orinnano/Desktop/ORIN/orin_professor_receiver_e2e/baseband_deployment/artifacts/baseband_lstm_v3_latency1_full/python_export/model_batch_fp16.onnx",
+      "provider": "TensorrtExecutionProvider",
+      "batch_size": 1,
+      "status": "ok",
+      "provider_chain": [
+        "TensorrtExecutionProvider",
+        "CUDAExecutionProvider",
+        "CPUExecutionProvider"
+      ],
+      "session_creation_seconds": 0.0246960140000283,
+      "input_shape": [
+        1,
+        510,
+        48
+      ],
+      "prediction_mismatches_vs_matlab": 0,
+      "max_probability_abs_error_vs_matlab": 0.0013421177864074707,
+      "ser": 0.021568627450980392,
+      "total_symbols": 510,
+      "batch_air_time_ms": 0.265625,
+      "node_provider_counts": {
+        "TensorrtExecutionProvider": 1
+      },
+      "blocking_session_run": {
+        "mean_ms": 7.050763637998216,
+        "median_ms": 6.960198499996295,
+        "p95_ms": 7.432993099973826,
+        "min_ms": 6.11930399998073,
+        "max_ms": 11.389551999968717,
+        "symbols_per_second_median": 73273.77229259646,
+        "latency_to_airtime_ratio": 26.20310023528017
+      },
+      "device_resident_io_binding": {
+        "mean_ms": 6.90676213600409,
+        "median_ms": 6.7751765000707564,
+        "p95_ms": 7.137465500028383,
+        "min_ms": 6.697265999946467,
+        "max_ms": 11.309001999961765,
+        "symbols_per_second_median": 75274.79173342182,
+        "latency_to_airtime_ratio": 25.506546823795787,
+        "prediction_mismatches_vs_matlab": 0
+      }
+    },
+    {
+      "variant": "fp16_dynamic_batch",
+      "precision": "fp16",
+      "dynamic_batch": true,
+      "model": "/home/orinnano/Desktop/ORIN/orin_professor_receiver_e2e/baseband_deployment/artifacts/baseband_lstm_v3_latency1_full/python_export/model_batch_fp16.onnx",
+      "provider": "TensorrtExecutionProvider",
+      "batch_size": 2,
+      "status": "ok",
+      "provider_chain": [
+        "TensorrtExecutionProvider",
+        "CUDAExecutionProvider",
+        "CPUExecutionProvider"
+      ],
+      "session_creation_seconds": 0.02618354999992789,
+      "input_shape": [
+        2,
+        510,
+        48
+      ],
+      "prediction_mismatches_vs_matlab": 0,
+      "max_probability_abs_error_vs_matlab": 0.0013421177864074707,
+      "ser": 0.021568627450980392,
+      "total_symbols": 1020,
+      "batch_air_time_ms": 0.53125,
+      "node_provider_counts": {
+        "TensorrtExecutionProvider": 1
+      },
+      "blocking_session_run": {
+        "mean_ms": 9.935774133999303,
+        "median_ms": 9.789689499996257,
+        "p95_ms": 10.397754150073979,
+        "min_ms": 9.66792000008354,
+        "max_ms": 12.950276999958987,
+        "symbols_per_second_median": 104191.25141817726,
+        "latency_to_airtime_ratio": 18.427650823522367
+      },
+      "device_resident_io_binding": {
+        "mean_ms": 9.608733447998702,
+        "median_ms": 9.577273500042338,
+        "p95_ms": 9.814226999907305,
+        "min_ms": 8.425267999996322,
+        "max_ms": 10.223096999993686,
+        "symbols_per_second_median": 106502.12714458775,
+        "latency_to_airtime_ratio": 18.027808941256165,
+        "prediction_mismatches_vs_matlab": 0
+      }
+    },
+    {
+      "variant": "fp16_dynamic_batch",
+      "precision": "fp16",
+      "dynamic_batch": true,
+      "model": "/home/orinnano/Desktop/ORIN/orin_professor_receiver_e2e/baseband_deployment/artifacts/baseband_lstm_v3_latency1_full/python_export/model_batch_fp16.onnx",
+      "provider": "TensorrtExecutionProvider",
+      "batch_size": 4,
+      "status": "ok",
+      "provider_chain": [
+        "TensorrtExecutionProvider",
+        "CUDAExecutionProvider",
+        "CPUExecutionProvider"
+      ],
+      "session_creation_seconds": 0.030664717000036035,
+      "input_shape": [
+        4,
+        510,
+        48
+      ],
+      "prediction_mismatches_vs_matlab": 0,
+      "max_probability_abs_error_vs_matlab": 0.0013421177864074707,
+      "ser": 0.021568627450980392,
+      "total_symbols": 2040,
+      "batch_air_time_ms": 1.0625,
+      "node_provider_counts": {
+        "TensorrtExecutionProvider": 1
+      },
+      "blocking_session_run": {
+        "mean_ms": 9.692124750000175,
+        "median_ms": 9.656399500045154,
+        "p95_ms": 10.106070899911396,
+        "min_ms": 8.954587999937758,
+        "max_ms": 10.965553000005457,
+        "symbols_per_second_median": 211258.86516920317,
+        "latency_to_airtime_ratio": 9.088376000042498
+      },
+      "device_resident_io_binding": {
+        "mean_ms": 9.463959452002427,
+        "median_ms": 9.43780800002969,
+        "p95_ms": 9.69492615010381,
+        "min_ms": 8.698696999999811,
+        "max_ms": 11.683078000032765,
+        "symbols_per_second_median": 216151.88611524864,
+        "latency_to_airtime_ratio": 8.882642823557356,
+        "prediction_mismatches_vs_matlab": 0
+      }
+    },
+    {
+      "variant": "fp16_dynamic_batch",
+      "precision": "fp16",
+      "dynamic_batch": true,
+      "model": "/home/orinnano/Desktop/ORIN/orin_professor_receiver_e2e/baseband_deployment/artifacts/baseband_lstm_v3_latency1_full/python_export/model_batch_fp16.onnx",
+      "provider": "TensorrtExecutionProvider",
+      "batch_size": 8,
+      "status": "ok",
+      "provider_chain": [
+        "TensorrtExecutionProvider",
+        "CUDAExecutionProvider",
+        "CPUExecutionProvider"
+      ],
+      "session_creation_seconds": 0.024193067000055635,
+      "input_shape": [
+        8,
+        510,
+        48
+      ],
+      "prediction_mismatches_vs_matlab": 0,
+      "max_probability_abs_error_vs_matlab": 0.0013421177864074707,
+      "ser": 0.021568627450980392,
+      "total_symbols": 4080,
+      "batch_air_time_ms": 2.125,
+      "node_provider_counts": {
+        "TensorrtExecutionProvider": 1
+      },
+      "blocking_session_run": {
+        "mean_ms": 10.06401744799905,
+        "median_ms": 10.0102179999908,
+        "p95_ms": 10.41331039999136,
+        "min_ms": 9.260626000013872,
+        "max_ms": 10.9717619999401,
+        "symbols_per_second_median": 407583.5311482477,
+        "latency_to_airtime_ratio": 4.710690823525082
+      },
+      "device_resident_io_binding": {
+        "mean_ms": 9.705587886003059,
+        "median_ms": 9.6768655000119,
+        "p95_ms": 9.911668649988313,
+        "min_ms": 9.609899999986737,
+        "max_ms": 10.943343000008099,
+        "symbols_per_second_median": 421624.1302511627,
+        "latency_to_airtime_ratio": 4.553819058829129,
+        "prediction_mismatches_vs_matlab": 0
+      }
+    },
+    {
+      "variant": "fp16_dynamic_batch",
+      "precision": "fp16",
+      "dynamic_batch": true,
+      "model": "/home/orinnano/Desktop/ORIN/orin_professor_receiver_e2e/baseband_deployment/artifacts/baseband_lstm_v3_latency1_full/python_export/model_batch_fp16.onnx",
+      "provider": "TensorrtExecutionProvider",
+      "batch_size": 16,
+      "status": "ok",
+      "provider_chain": [
+        "TensorrtExecutionProvider",
+        "CUDAExecutionProvider",
+        "CPUExecutionProvider"
+      ],
+      "session_creation_seconds": 0.028097838999997293,
+      "input_shape": [
+        16,
+        510,
+        48
+      ],
+      "prediction_mismatches_vs_matlab": 0,
+      "max_probability_abs_error_vs_matlab": 0.0013421177864074707,
+      "ser": 0.021568627450980392,
+      "total_symbols": 8160,
+      "batch_air_time_ms": 4.25,
+      "node_provider_counts": {
+        "TensorrtExecutionProvider": 1
+      },
+      "blocking_session_run": {
+        "mean_ms": 11.10551692400054,
+        "median_ms": 11.05199200003426,
+        "p95_ms": 11.670358049997276,
+        "min_ms": 9.55725699998311,
+        "max_ms": 12.019009000027836,
+        "symbols_per_second_median": 738328.4388890894,
+        "latency_to_airtime_ratio": 2.6004687058904143
+      },
+      "device_resident_io_binding": {
+        "mean_ms": 10.559164393999936,
+        "median_ms": 10.486877999994704,
+        "p95_ms": 10.798117050023848,
+        "min_ms": 9.804154999983439,
+        "max_ms": 11.385520999965593,
+        "symbols_per_second_median": 778115.2789232526,
+        "latency_to_airtime_ratio": 2.4675007058811067,
+        "prediction_mismatches_vs_matlab": 0
+      }
+    }
+  ],
+  "skipped_variants": [],
+  "all_successful_predictions_match_matlab": true
+}

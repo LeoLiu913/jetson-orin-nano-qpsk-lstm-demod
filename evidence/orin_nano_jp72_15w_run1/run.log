@@ -1,0 +1,211 @@
++ /home/orinnano/Desktop/ORIN/orin_professor_receiver_e2e/.venv/bin/python edge_deployment/python/paper_rls_dfe.py --verify-golden edge_deployment/artifacts/paper_rls_dfe_golden.h5
+causal   : max |y| error 3.000e-15, max |e| error 3.000e-15, max |w| error 9.419e-16, prediction mismatches 0, SER 0.00000000
+noncausal: max |y| error 2.245e-15, max |e| error 2.245e-15, max |w| error 9.508e-16, prediction mismatches 0, SER 0.00000000
++ /home/orinnano/Desktop/ORIN/orin_professor_receiver_e2e/.venv/bin/python -m unittest -v edge_deployment/python/test_equalizers.py edge_deployment/python/test_passband_simulator.py baseband_deployment/python/test_evidence_tools.py
+test_batch_mmse_converges_on_short_channel (edge_deployment.python.test_equalizers.EqualizerTest.test_batch_mmse_converges_on_short_channel) ... ok
+test_paper_rls_converges_on_short_channel (edge_deployment.python.test_equalizers.EqualizerTest.test_paper_rls_converges_on_short_channel) ... ok
+test_identity_matched_filter_recovers_targets (edge_deployment.python.test_passband_simulator.PassbandSimulatorTest.test_identity_matched_filter_recovers_targets) ... ok
+test_measured_awgn_matches_requested_sample_snr (edge_deployment.python.test_passband_simulator.PassbandSimulatorTest.test_measured_awgn_matches_requested_sample_snr) ... ok
+test_scenario_is_paired_across_fs_and_snr (edge_deployment.python.test_passband_simulator.PassbandSimulatorTest.test_scenario_is_paired_across_fs_and_snr) ... ok
+test_trial_is_exactly_reproducible (edge_deployment.python.test_passband_simulator.PassbandSimulatorTest.test_trial_is_exactly_reproducible) ... ok
+test_archive_path_traversal_is_rejected (baseband_deployment.python.test_evidence_tools.EvidenceToolTest.test_archive_path_traversal_is_rejected) ... ok
+test_checksum_sidecar_must_name_archive (baseband_deployment.python.test_evidence_tools.EvidenceToolTest.test_checksum_sidecar_must_name_archive) ... ok
+test_manifest_detects_modified_file (baseband_deployment.python.test_evidence_tools.EvidenceToolTest.test_manifest_detects_modified_file) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.408s
+
+OK
++ /home/orinnano/Desktop/ORIN/orin_professor_receiver_e2e/.venv/bin/python edge_deployment/python/run_passband_paper_replay_e2e.py --artifact-root edge_deployment/artifacts --replay-root edge_deployment/artifacts/orin_professor_e2e/passband_paper_replay --output-dir /home/orinnano/Desktop/ORIN/orin_professor_receiver_e2e/orin_runs/orin_nano_jp72_15w_run1/results/passband_paper_replay --provider CPUExecutionProvider --execution-repeats 3
+[0;93m2026-08-06 14:35:30.697504584 [W:onnxruntime:Default, device_discovery.cc:211 DiscoverDevicesForPlatform] GPU device discovery failed: device_discovery.cc:91 ReadFileContents Failed to open file: "/sys/class/drm/card1/device/vendor"[m
+Fs10k_Causal   -5.0 dB  MATLAB/Orin LSTM 0.54056/0.54056  mismatch 0
+Fs10k_Causal   -4.0 dB  MATLAB/Orin LSTM 0.51384/0.51384  mismatch 0
+Fs10k_Causal   -3.0 dB  MATLAB/Orin LSTM 0.49408/0.49408  mismatch 0
+Fs10k_Causal   -2.0 dB  MATLAB/Orin LSTM 0.45040/0.45040  mismatch 0
+Fs10k_Causal   -1.0 dB  MATLAB/Orin LSTM 0.41320/0.41320  mismatch 0
+Fs10k_Causal   +0.0 dB  MATLAB/Orin LSTM 0.36856/0.36856  mismatch 0
+Fs10k_Causal   +1.0 dB  MATLAB/Orin LSTM 0.32464/0.32464  mismatch 0
+Fs10k_Causal   +2.0 dB  MATLAB/Orin LSTM 0.28368/0.28368  mismatch 0
+Fs10k_Causal   +3.0 dB  MATLAB/Orin LSTM 0.24040/0.24040  mismatch 0
+Fs10k_Causal   +4.0 dB  MATLAB/Orin LSTM 0.18536/0.18536  mismatch 0
+Fs10k_Causal   +5.0 dB  MATLAB/Orin LSTM 0.14744/0.14744  mismatch 0
+Fs10k_Causal   +6.0 dB  MATLAB/Orin LSTM 0.10464/0.10464  mismatch 0
+Fs10k_Causal   +7.0 dB  MATLAB/Orin LSTM 0.07200/0.07200  mismatch 0
+Fs10k_Causal   +8.0 dB  MATLAB/Orin LSTM 0.04496/0.04496  mismatch 0
+Fs10k_Causal   +9.0 dB  MATLAB/Orin LSTM 0.02960/0.02960  mismatch 0
+Fs10k_Causal  +10.0 dB  MATLAB/Orin LSTM 0.01600/0.01600  mismatch 0
+Fs10k_Causal  +11.0 dB  MATLAB/Orin LSTM 0.00616/0.00616  mismatch 0
+Fs10k_Causal  +12.0 dB  MATLAB/Orin LSTM 0.00368/0.00368  mismatch 0
+Fs10k_Causal  +13.0 dB  MATLAB/Orin LSTM 0.00080/0.00080  mismatch 0
+Fs10k_Causal  +14.0 dB  MATLAB/Orin LSTM 0.00000/0.00000  mismatch 0
+Fs10k_Causal  +15.0 dB  MATLAB/Orin LSTM 0.00016/0.00016  mismatch 0
+Fs20k_Causal   -5.0 dB  MATLAB/Orin LSTM 0.55032/0.55032  mismatch 0
+Fs20k_Causal   -4.0 dB  MATLAB/Orin LSTM 0.51008/0.51008  mismatch 0
+Fs20k_Causal   -3.0 dB  MATLAB/Orin LSTM 0.48040/0.48040  mismatch 0
+Fs20k_Causal   -2.0 dB  MATLAB/Orin LSTM 0.44984/0.44984  mismatch 0
+Fs20k_Causal   -1.0 dB  MATLAB/Orin LSTM 0.40920/0.40920  mismatch 0
+Fs20k_Causal   +0.0 dB  MATLAB/Orin LSTM 0.37376/0.37376  mismatch 0
+Fs20k_Causal   +1.0 dB  MATLAB/Orin LSTM 0.32088/0.32088  mismatch 0
+Fs20k_Causal   +2.0 dB  MATLAB/Orin LSTM 0.28584/0.28584  mismatch 0
+Fs20k_Causal   +3.0 dB  MATLAB/Orin LSTM 0.23456/0.23456  mismatch 0
+Fs20k_Causal   +4.0 dB  MATLAB/Orin LSTM 0.18640/0.18640  mismatch 0
+Fs20k_Causal   +5.0 dB  MATLAB/Orin LSTM 0.13784/0.13784  mismatch 0
+Fs20k_Causal   +6.0 dB  MATLAB/Orin LSTM 0.09672/0.09672  mismatch 0
+Fs20k_Causal   +7.0 dB  MATLAB/Orin LSTM 0.06912/0.06912  mismatch 0
+Fs20k_Causal   +8.0 dB  MATLAB/Orin LSTM 0.03944/0.03944  mismatch 0
+Fs20k_Causal   +9.0 dB  MATLAB/Orin LSTM 0.02016/0.02016  mismatch 0
+Fs20k_Causal  +10.0 dB  MATLAB/Orin LSTM 0.01088/0.01088  mismatch 0
+Fs20k_Causal  +11.0 dB  MATLAB/Orin LSTM 0.00464/0.00464  mismatch 0
+Fs20k_Causal  +12.0 dB  MATLAB/Orin LSTM 0.00096/0.00096  mismatch 0
+Fs20k_Causal  +13.0 dB  MATLAB/Orin LSTM 0.00032/0.00032  mismatch 0
+Fs20k_Causal  +14.0 dB  MATLAB/Orin LSTM 0.00008/0.00008  mismatch 0
+Fs20k_Causal  +15.0 dB  MATLAB/Orin LSTM 0.00008/0.00008  mismatch 0
+Fs40k_Causal   -5.0 dB  MATLAB/Orin LSTM 0.54312/0.54312  mismatch 0
+Fs40k_Causal   -4.0 dB  MATLAB/Orin LSTM 0.51344/0.51344  mismatch 0
+Fs40k_Causal   -3.0 dB  MATLAB/Orin LSTM 0.48248/0.48248  mismatch 0
+Fs40k_Causal   -2.0 dB  MATLAB/Orin LSTM 0.44984/0.44984  mismatch 0
+Fs40k_Causal   -1.0 dB  MATLAB/Orin LSTM 0.41464/0.41464  mismatch 0
+Fs40k_Causal   +0.0 dB  MATLAB/Orin LSTM 0.37512/0.37512  mismatch 0
+Fs40k_Causal   +1.0 dB  MATLAB/Orin LSTM 0.32824/0.32824  mismatch 0
+Fs40k_Causal   +2.0 dB  MATLAB/Orin LSTM 0.28064/0.28064  mismatch 0
+Fs40k_Causal   +3.0 dB  MATLAB/Orin LSTM 0.23480/0.23480  mismatch 0
+Fs40k_Causal   +4.0 dB  MATLAB/Orin LSTM 0.18584/0.18584  mismatch 0
+Fs40k_Causal   +5.0 dB  MATLAB/Orin LSTM 0.14128/0.14128  mismatch 0
+Fs40k_Causal   +6.0 dB  MATLAB/Orin LSTM 0.10328/0.10328  mismatch 0
+Fs40k_Causal   +7.0 dB  MATLAB/Orin LSTM 0.07400/0.07400  mismatch 0
+Fs40k_Causal   +8.0 dB  MATLAB/Orin LSTM 0.04248/0.04248  mismatch 0
+Fs40k_Causal   +9.0 dB  MATLAB/Orin LSTM 0.02256/0.02256  mismatch 0
+Fs40k_Causal  +10.0 dB  MATLAB/Orin LSTM 0.01136/0.01136  mismatch 0
+Fs40k_Causal  +11.0 dB  MATLAB/Orin LSTM 0.00496/0.00496  mismatch 0
+Fs40k_Causal  +12.0 dB  MATLAB/Orin LSTM 0.00176/0.00176  mismatch 0
+Fs40k_Causal  +13.0 dB  MATLAB/Orin LSTM 0.00024/0.00024  mismatch 0
+Fs40k_Causal  +14.0 dB  MATLAB/Orin LSTM 0.00000/0.00000  mismatch 0
+Fs40k_Causal  +15.0 dB  MATLAB/Orin LSTM 0.00000/0.00000  mismatch 0
++ /home/orinnano/Desktop/ORIN/orin_professor_receiver_e2e/.venv/bin/python edge_deployment/python/run_passband_native_monte_carlo.py --artifact-root edge_deployment/artifacts --output-dir /home/orinnano/Desktop/ORIN/orin_professor_receiver_e2e/orin_runs/orin_nano_jp72_15w_run1/results/passband_native_fixed_model_monte_carlo --provider CPUExecutionProvider --trials 30 --sequence-length 12500 --training-symbols 2000 --base-seed 2026080400
+[0;93m2026-08-06 14:36:35.182587065 [W:onnxruntime:Default, device_discovery.cc:211 DiscoverDevicesForPlatform] GPU device discovery failed: device_discovery.cc:91 ReadFileContents Failed to open file: "/sys/class/drm/card1/device/vendor"[m
+Fs10k_Causal   -5.0 dB  n=30  LSTM med=0.55690  MF med=0.64462  RLS med=0.74057
+Fs10k_Causal   -4.0 dB  n=30  LSTM med=0.53333  MF med=0.63352  RLS med=0.73186
+Fs10k_Causal   -3.0 dB  n=30  LSTM med=0.50848  MF med=0.62138  RLS med=0.73310
+Fs10k_Causal   -2.0 dB  n=30  LSTM med=0.47910  MF med=0.60962  RLS med=0.72319
+Fs10k_Causal   -1.0 dB  n=30  LSTM med=0.44443  MF med=0.59557  RLS med=0.71219
+/usr/lib/python3/dist-packages/numpy/core/numeric.py:925: RuntimeWarning: overflow encountered in multiply
+  return multiply(a.ravel()[:, newaxis], b.ravel()[newaxis, :], out)
+/home/orinnano/Desktop/ORIN/orin_professor_receiver_e2e/edge_deployment/python/paper_rls_dfe.py:158: RuntimeWarning: invalid value encountered in multiply
+  inverse_correlation = lambda_inverse * (
+/home/orinnano/Desktop/ORIN/orin_professor_receiver_e2e/edge_deployment/python/paper_rls_dfe.py:154: RuntimeWarning: invalid value encountered in matmul
+  gain = (inverse_correlation @ delay_line) / (
+/home/orinnano/Desktop/ORIN/orin_professor_receiver_e2e/edge_deployment/python/paper_rls_dfe.py:154: RuntimeWarning: invalid value encountered in divide
+  gain = (inverse_correlation @ delay_line) / (
+Fs10k_Causal   +0.0 dB  n=30  LSTM med=0.41000  MF med=0.57943  RLS med=0.68919
+Fs10k_Causal   +1.0 dB  n=30  LSTM med=0.37005  MF med=0.56452  RLS med=0.67943
+Fs10k_Causal   +2.0 dB  n=30  LSTM med=0.33295  MF med=0.55100  RLS med=0.65510
+Fs10k_Causal   +3.0 dB  n=30  LSTM med=0.29076  MF med=0.53629  RLS med=0.56686
+Fs10k_Causal   +4.0 dB  n=30  LSTM med=0.24771  MF med=0.52267  RLS med=0.38567
+Fs10k_Causal   +5.0 dB  n=30  LSTM med=0.20733  MF med=0.50943  RLS med=0.33133
+Fs10k_Causal   +6.0 dB  n=30  LSTM med=0.16810  MF med=0.49581  RLS med=0.27257
+Fs10k_Causal   +7.0 dB  n=30  LSTM med=0.12995  MF med=0.48452  RLS med=0.22433
+Fs10k_Causal   +8.0 dB  n=30  LSTM med=0.09824  MF med=0.47662  RLS med=0.17762
+Fs10k_Causal   +9.0 dB  n=30  LSTM med=0.07281  MF med=0.47024  RLS med=0.13143
+Fs10k_Causal  +10.0 dB  n=30  LSTM med=0.05138  MF med=0.46448  RLS med=0.09414
+Fs10k_Causal  +11.0 dB  n=30  LSTM med=0.03500  MF med=0.45833  RLS med=0.06481
+Fs10k_Causal  +12.0 dB  n=30  LSTM med=0.02386  MF med=0.45362  RLS med=0.03857
+Fs10k_Causal  +13.0 dB  n=30  LSTM med=0.01562  MF med=0.44857  RLS med=0.02210
+Fs10k_Causal  +14.0 dB  n=30  LSTM med=0.00962  MF med=0.44467  RLS med=0.01057
+Fs10k_Causal  +15.0 dB  n=30  LSTM med=0.00510  MF med=0.44162  RLS med=0.00443
+/home/orinnano/Desktop/ORIN/orin_professor_receiver_e2e/edge_deployment/python/paper_rls_dfe.py:153: RuntimeWarning: invalid value encountered in matmul
+  u_h_p = np.conjugate(delay_line) @ inverse_correlation
+Fs20k_Causal   -5.0 dB  n=30  LSTM med=0.55914  MF med=0.60548  RLS med=0.73971
+Fs20k_Causal   -4.0 dB  n=30  LSTM med=0.53271  MF med=0.58771  RLS med=0.73405
+Fs20k_Causal   -3.0 dB  n=30  LSTM med=0.50357  MF med=0.56819  RLS med=0.72362
+Fs20k_Causal   -2.0 dB  n=30  LSTM med=0.47114  MF med=0.54624  RLS med=0.72929
+Fs20k_Causal   -1.0 dB  n=30  LSTM med=0.43676  MF med=0.52586  RLS med=0.71433
+Fs20k_Causal   +0.0 dB  n=30  LSTM med=0.39967  MF med=0.50267  RLS med=0.67452
+Fs20k_Causal   +1.0 dB  n=30  LSTM med=0.35781  MF med=0.47662  RLS med=0.69624
+Fs20k_Causal   +2.0 dB  n=30  LSTM med=0.31533  MF med=0.44971  RLS med=0.62910
+Fs20k_Causal   +3.0 dB  n=30  LSTM med=0.27038  MF med=0.42200  RLS med=0.39481
+Fs20k_Causal   +4.0 dB  n=30  LSTM med=0.22719  MF med=0.39662  RLS med=0.34814
+Fs20k_Causal   +5.0 dB  n=30  LSTM med=0.18076  MF med=0.37124  RLS med=0.29576
+Fs20k_Causal   +6.0 dB  n=30  LSTM med=0.14024  MF med=0.34767  RLS med=0.24419
+Fs20k_Causal   +7.0 dB  n=30  LSTM med=0.10281  MF med=0.32552  RLS med=0.19857
+Fs20k_Causal   +8.0 dB  n=30  LSTM med=0.07052  MF med=0.30624  RLS med=0.15329
+Fs20k_Causal   +9.0 dB  n=30  LSTM med=0.04524  MF med=0.29014  RLS med=0.11452
+Fs20k_Causal  +10.0 dB  n=30  LSTM med=0.02767  MF med=0.27605  RLS med=0.08029
+Fs20k_Causal  +11.0 dB  n=30  LSTM med=0.01729  MF med=0.26638  RLS med=0.05357
+Fs20k_Causal  +12.0 dB  n=30  LSTM med=0.00990  MF med=0.25771  RLS med=0.03086
+Fs20k_Causal  +13.0 dB  n=30  LSTM med=0.00571  MF med=0.25281  RLS med=0.01605
+Fs20k_Causal  +14.0 dB  n=30  LSTM med=0.00305  MF med=0.24981  RLS med=0.00733
+Fs20k_Causal  +15.0 dB  n=30  LSTM med=0.00143  MF med=0.24790  RLS med=0.00224
+Fs40k_Causal   -5.0 dB  n=30  LSTM med=0.55890  MF med=0.58667  RLS med=0.73895
+Fs40k_Causal   -4.0 dB  n=30  LSTM med=0.53619  MF med=0.56600  RLS med=0.72581
+Fs40k_Causal   -3.0 dB  n=30  LSTM med=0.50795  MF med=0.54248  RLS med=0.72476
+Fs40k_Causal   -2.0 dB  n=30  LSTM med=0.47738  MF med=0.51848  RLS med=0.71810
+Fs40k_Causal   -1.0 dB  n=30  LSTM med=0.44300  MF med=0.49381  RLS med=0.70129
+Fs40k_Causal   +0.0 dB  n=30  LSTM med=0.40567  MF med=0.46481  RLS med=0.69986
+Fs40k_Causal   +1.0 dB  n=30  LSTM med=0.36490  MF med=0.43386  RLS med=0.67233
+Fs40k_Causal   +2.0 dB  n=30  LSTM med=0.32090  MF med=0.40214  RLS med=0.65462
+Fs40k_Causal   +3.0 dB  n=30  LSTM med=0.27548  MF med=0.37100  RLS med=0.38690
+Fs40k_Causal   +4.0 dB  n=30  LSTM med=0.23129  MF med=0.33890  RLS med=0.32795
+Fs40k_Causal   +5.0 dB  n=30  LSTM med=0.18871  MF med=0.30690  RLS med=0.27781
+Fs40k_Causal   +6.0 dB  n=30  LSTM med=0.14762  MF med=0.27762  RLS med=0.22619
+Fs40k_Causal   +7.0 dB  n=30  LSTM med=0.11233  MF med=0.25076  RLS med=0.17890
+Fs40k_Causal   +8.0 dB  n=30  LSTM med=0.07919  MF med=0.22610  RLS med=0.13538
+Fs40k_Causal   +9.0 dB  n=30  LSTM med=0.05324  MF med=0.20386  RLS med=0.09543
+Fs40k_Causal  +10.0 dB  n=30  LSTM med=0.03471  MF med=0.18381  RLS med=0.06286
+Fs40k_Causal  +11.0 dB  n=30  LSTM med=0.02210  MF med=0.16552  RLS med=0.03929
+Fs40k_Causal  +12.0 dB  n=30  LSTM med=0.01314  MF med=0.14986  RLS med=0.02448
+Fs40k_Causal  +13.0 dB  n=30  LSTM med=0.00805  MF med=0.13752  RLS med=0.01295
+Fs40k_Causal  +14.0 dB  n=30  LSTM med=0.00448  MF med=0.12719  RLS med=0.00571
+Fs40k_Causal  +15.0 dB  n=30  LSTM med=0.00214  MF med=0.11800  RLS med=0.00257
+Native passband summary: /home/orinnano/Desktop/ORIN/orin_professor_receiver_e2e/orin_runs/orin_nano_jp72_15w_run1/results/passband_native_fixed_model_monte_carlo/summary.json
++ /home/orinnano/Desktop/ORIN/orin_professor_receiver_e2e/.venv/bin/python baseband_deployment/python/run_baseband_receiver_e2e.py --comparison-dir baseband_deployment/artifacts/orin_professor_e2e/baseband/all_snr --output-dir /home/orinnano/Desktop/ORIN/orin_professor_receiver_e2e/orin_runs/orin_nano_jp72_15w_run1/results/baseband_independent_trials --provider CPUExecutionProvider --minimum-trials 30
+[0;93m2026-08-06 15:07:20.048623304 [W:onnxruntime:Default, device_discovery.cc:211 DiscoverDevicesForPlatform] GPU device discovery failed: device_discovery.cc:91 ReadFileContents Failed to open file: "/sys/class/drm/card1/device/vendor"[m
+Baseband  -5.0 dB  n=30  LSTM 0.53429  MF 0.59991  RLS 0.64175
+Baseband  -4.0 dB  n=30  LSTM 0.50477  MF 0.58299  RLS 0.62292
+Baseband  -3.0 dB  n=30  LSTM 0.46198  MF 0.56450  RLS 0.60052
+Baseband  -2.0 dB  n=30  LSTM 0.42578  MF 0.54115  RLS 0.58351
+Baseband  -1.0 dB  n=30  LSTM 0.38507  MF 0.51997  RLS 0.55790
+Baseband  +0.0 dB  n=30  LSTM 0.33116  MF 0.49852  RLS 0.53785
+Baseband  +1.0 dB  n=30  LSTM 0.28333  MF 0.47439  RLS 0.50712
+Baseband  +2.0 dB  n=30  LSTM 0.22717  MF 0.45608  RLS 0.48333
+Baseband  +3.0 dB  n=30  LSTM 0.18021  MF 0.43880  RLS 0.45833
+Baseband  +4.0 dB  n=30  LSTM 0.13976  MF 0.42266  RLS 0.42266
+Baseband  +5.0 dB  n=30  LSTM 0.10339  MF 0.41102  RLS 0.39436
+Baseband  +6.0 dB  n=30  LSTM 0.06944  MF 0.39861  RLS 0.36632
+Baseband  +7.0 dB  n=30  LSTM 0.04523  MF 0.39210  RLS 0.33281
+Baseband  +8.0 dB  n=30  LSTM 0.02847  MF 0.38776  RLS 0.30703
+Baseband  +9.0 dB  n=30  LSTM 0.01615  MF 0.38533  RLS 0.27977
+Baseband +10.0 dB  n=30  LSTM 0.00955  MF 0.38568  RLS 0.26007
+Baseband +11.0 dB  n=30  LSTM 0.00530  MF 0.38481  RLS 0.24045
+Baseband +12.0 dB  n=30  LSTM 0.00382  MF 0.38411  RLS 0.22778
+Baseband +13.0 dB  n=30  LSTM 0.00295  MF 0.38394  RLS 0.21033
+Baseband +14.0 dB  n=30  LSTM 0.00208  MF 0.38533  RLS 0.19210
+Baseband +15.0 dB  n=30  LSTM 0.00139  MF 0.38628  RLS 0.17109
++ /home/orinnano/Desktop/ORIN/orin_professor_receiver_e2e/.venv/bin/python baseband_deployment/python/benchmark_orin_models.py --bundle-root /home/orinnano/Desktop/ORIN/orin_professor_receiver_e2e --providers CPUExecutionProvider CUDAExecutionProvider TensorrtExecutionProvider --warmup 50 --iterations 500 --json-out /home/orinnano/Desktop/ORIN/orin_professor_receiver_e2e/orin_runs/orin_nano_jp72_15w_run1/results/provider_benchmark.json
+[0;93m2026-08-06 15:08:30.693822312 [W:onnxruntime:Default, device_discovery.cc:211 DiscoverDevicesForPlatform] GPU device discovery failed: device_discovery.cc:91 ReadFileContents Failed to open file: "/sys/class/drm/card1/device/vendor"[m
+CPUExecutionProvider        passband_fs10k_h32     median 20.7942 ms, 601128 sym/s, mismatch 0
+CPUExecutionProvider        passband_fs20k_h32     median 23.1891 ms, 539046 sym/s, mismatch 0
+CPUExecutionProvider        passband_fs40k_h32     median 26.3644 ms, 474124 sym/s, mismatch 0
+CPUExecutionProvider        baseband_8sps_h32      median 0.9169 ms, 556231 sym/s, mismatch 0
+CUDAExecutionProvider       passband_fs10k_h32     median 224.7388 ms, 55620 sym/s, mismatch 0
+CUDAExecutionProvider       passband_fs20k_h32     median 229.1969 ms, 54538 sym/s, mismatch 0
+CUDAExecutionProvider       passband_fs40k_h32     median 230.5303 ms, 54223 sym/s, mismatch 0
+CUDAExecutionProvider       baseband_8sps_h32      median 10.3676 ms, 49192 sym/s, mismatch 0
+Traceback (most recent call last):
+  File "/home/orinnano/Desktop/ORIN/orin_professor_receiver_e2e/baseband_deployment/python/benchmark_orin_models.py", line 214, in <module>
+    main()
+  File "/home/orinnano/Desktop/ORIN/orin_professor_receiver_e2e/baseband_deployment/python/benchmark_orin_models.py", line 181, in main
+    result = benchmark_one(
+             ^^^^^^^^^^^^^^
+  File "/home/orinnano/Desktop/ORIN/orin_professor_receiver_e2e/baseband_deployment/python/benchmark_orin_models.py", line 157, in benchmark_one
+    raise RuntimeError(
+RuntimeError: passband_fs10k_h32 on TensorrtExecutionProvider: 1 golden mismatches
+Traceback (most recent call last):
+  File "/home/orinnano/Desktop/ORIN/orin_professor_receiver_e2e/baseband_deployment/python/run_orin_professor_acceptance.py", line 485, in <module>
+    main()
+  File "/home/orinnano/Desktop/ORIN/orin_professor_receiver_e2e/baseband_deployment/python/run_orin_professor_acceptance.py", line 225, in main
+    run(
+  File "/home/orinnano/Desktop/ORIN/orin_professor_receiver_e2e/baseband_deployment/python/run_orin_professor_acceptance.py", line 88, in run
+    subprocess.run(command, cwd=root, env=env, check=True)
+  File "/usr/lib/python3.12/subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['/home/orinnano/Desktop/ORIN/orin_professor_receiver_e2e/.venv/bin/python', 'baseband_deployment/python/benchmark_orin_models.py', '--bundle-root', '/home/orinnano/Desktop/ORIN/orin_professor_receiver_e2e', '--providers', 'CPUExecutionProvider', 'CUDAExecutionProvider', 'TensorrtExecutionProvider', '--warmup', '50', '--iterations', '500', '--json-out', '/home/orinnano/Desktop/ORIN/orin_professor_receiver_e2e/orin_runs/orin_nano_jp72_15w_run1/results/provider_benchmark.json']' returned non-zero exit status 1.

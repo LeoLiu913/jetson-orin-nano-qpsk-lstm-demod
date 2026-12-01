@@ -1,0 +1,70 @@
+{
+  "schema_version": 1,
+  "experiment": "baseband_fixed_rate_bounded_stream_drop",
+  "status": "complete",
+  "host": {
+    "platform": "Linux-7.0.0-28-generic-x86_64-with-glibc2.39",
+    "machine": "x86_64",
+    "python": "3.12.3"
+  },
+  "contract": {
+    "input_arrival": "fixed periodic frame arrivals",
+    "drop_policy": "drop newest arrival when no preallocated raw slot is free",
+    "state": "AGC and LSTM reset for every frame",
+    "queue_slots": 16,
+    "scope": "local x86 reference; not an Orin real-time claim"
+  },
+  "configuration": {
+    "symbol_rate_hz": 1920000.0,
+    "frame_symbols": 510,
+    "frame_interval_ms": 0.265625,
+    "requested_duration_seconds": 5.0,
+    "warmup_frames": 20,
+    "frontend": "numpy-vectorized",
+    "provider": "CPUExecutionProvider",
+    "slots": 16,
+    "replay": "baseband_deployment/artifacts/orin_professor_e2e/baseband/all_snr/comparison_snr_p10.h5",
+    "model": "baseband_deployment/artifacts/baseband_lstm_v3_latency1_full/python_export/model.onnx"
+  },
+  "result": {
+    "scheduled_frames": 18823,
+    "accepted_frames": 6159,
+    "processed_frames": 6159,
+    "dropped_frames": 12664,
+    "drop_rate": 0.6727939223290655,
+    "scheduled_symbols": 9599730,
+    "processed_symbols": 3141090,
+    "producer_elapsed_seconds": 4.999628707,
+    "total_elapsed_with_drain_seconds": 5.016882173,
+    "drain_seconds": 0.017253466,
+    "processed_symbols_per_second_during_arrival_window": 628264.6540536395,
+    "prediction_mismatches": 0,
+    "all_decisions_match": true,
+    "frame_latency": {
+      "mean_ms": 13.305540761811981,
+      "median_ms": 12.782196,
+      "p95_ms": 17.068425699999995,
+      "p99_ms": 19.35183026,
+      "min_ms": 5.527633,
+      "max_ms": 24.754662
+    },
+    "preprocessing": {
+      "mean_ms": 0.8043541498619905,
+      "median_ms": 0.743223,
+      "p95_ms": 1.2410077999999996,
+      "p99_ms": 1.67855802,
+      "min_ms": 0.525344,
+      "max_ms": 6.562277
+    },
+    "inference": {
+      "mean_ms": 0.3931163654814093,
+      "median_ms": 0.363763,
+      "p95_ms": 0.5857656999999993,
+      "p99_ms": 0.78525512,
+      "min_ms": 0.284049,
+      "max_ms": 5.630479
+    },
+    "max_observed_raw_ready_depth": 15,
+    "max_observed_feature_ready_depth": 1
+  }
+}

@@ -1,0 +1,80 @@
+{
+  "schema_version": 3,
+  "acceptance_profile": "professor_receiver_e2e_v3",
+  "created_utc": "2026-08-06T08:55:49.806364+00:00",
+  "host": {
+    "platform": "Linux-6.8.12-1021-tegra-aarch64-with-glibc2.39",
+    "machine": "aarch64",
+    "python": "3.12.3 (main, Jun 19 2026, 12:46:00) [GCC 13.3.0]"
+  },
+  "scope_statement": "MATLAB stimuli are used only by the paired golden gate. The native Monte Carlo signal generator and every receiver operation run in Python/ONNX Runtime on this host.",
+  "passband": {
+    "golden_parity": {
+      "results_source": "/home/orinnano/Desktop/ORIN/orin_professor_receiver_e2e/orin_runs/orin_nano_jp72_15w_run1/results/passband_paper_replay",
+      "input": "contiguous real passband samples",
+      "published_test_realizations_per_snr": 1,
+      "execution_repeats_per_fs_snr": 3,
+      "fs_snr_conditions": 63,
+      "lstm_mismatches_vs_matlab": 0,
+      "mf_mismatches_vs_matlab": 0,
+      "repeat_prediction_instability": 0,
+      "interpretation": "3 executions verify deterministic hardware/software reproduction; they are not independent channel realizations."
+    },
+    "native_fixed_model_monte_carlo": {
+      "results_source": "/home/orinnano/Desktop/ORIN/orin_professor_receiver_e2e/orin_runs/orin_nano_jp72_15w_run1/results/passband_native_fixed_model_monte_carlo",
+      "matlab_waveforms_loaded": false,
+      "model_weights_frozen_across_trials": true,
+      "independent_trials_per_fs_snr": 30,
+      "fs_snr_conditions": 63,
+      "evaluated_symbols_per_trial": 10500,
+      "paired_trial_seeds_across_fs_snr": true,
+      "interpretation": "Fixed-model deployment robustness; not a replacement for the paper's per-run retraining statistic."
+    }
+  },
+  "baseband": {
+    "results_source": "/home/orinnano/Desktop/ORIN/orin_professor_receiver_e2e/orin_runs/orin_nano_jp72_15w_run1/results/baseband_independent_trials",
+    "input": "raw complex I/Q before receiver CFO/MF",
+    "minimum_required_trials_per_snr": 30,
+    "observed_trials_per_snr": 30,
+    "snr_conditions": 21,
+    "total_independent_frames": 630,
+    "total_common_evaluation_symbols": 241920,
+    "paired_trial_seeds_across_snr": true,
+    "deterministic_mismatches_vs_matlab": 0,
+    "confidence_interval": "mean across independent seeds +/- 1.96*sample_SE"
+  },
+  "latency_benchmark_protocol": {
+    "warmup_iterations": 50,
+    "measured_iterations": 500,
+    "providers": [
+      "CPUExecutionProvider",
+      "CUDAExecutionProvider",
+      "TensorrtExecutionProvider"
+    ],
+    "report_source": "/home/orinnano/Desktop/ORIN/orin_professor_receiver_e2e/orin_runs/orin_nano_jp72_15w_run1/results/provider_benchmark_no_tf32.json",
+    "fixed_model_benchmark_completed": true,
+    "baseband_acceleration_report_source": "/home/orinnano/Desktop/ORIN/orin_professor_receiver_e2e/orin_runs/orin_nano_jp72_15w_run1/results/baseband_acceleration_no_tf32.json",
+    "baseband_acceleration_benchmark_completed": true,
+    "completed": true
+  },
+  "paper_retraining": {
+    "report_loaded": false,
+    "trained_models_completed": 0,
+    "outer_runs_completed_for_all_requested_fs": [],
+    "causal_30_run_complete": false,
+    "interpretation": "This is the retrain-every-run paper statistic; it is separate from frozen-model Monte Carlo and correctness acceptance."
+  },
+  "acceptance": {
+    "passband_receiver_equivalent": true,
+    "passband_native_chain_completed": true,
+    "baseband_receiver_equivalent": true,
+    "all_correctness_gates_passed": true
+  },
+  "study_completion": {
+    "passband_native_30_trials_per_fs_snr": true,
+    "baseband_30_trials_per_snr": true,
+    "cpu_cuda_tensorrt_benchmark": true,
+    "paper_causal_30_run_retraining": false,
+    "both_30_trial_monte_carlo_suites_completed": true
+  }
+}

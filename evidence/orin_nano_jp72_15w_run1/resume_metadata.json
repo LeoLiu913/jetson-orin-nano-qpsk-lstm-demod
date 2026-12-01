@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "correctness_gates_passed": true,
+  "fixed_model_rows": 12,
+  "acceleration_rows": 36,
+  "all_strict_predictions_match_matlab": true,
+  "paper_training_run_on_orin": false,
+  "artifacts": {
+    "results/resumed_acceptance/professor_acceptance_summary.json": "b4760e64c02b5ca63e0183af25ba23bcf4d071d50e2bd51f5e48c352aadcf304",
+    "results/provider_benchmark_no_tf32.json": "761bd714a4451651b68c59852ddf5f7f20014d3c898e60d907c74433597aad6b",
+    "results/baseband_acceleration_no_tf32.json": "8379c012c2ffbf3337928ab76a15564b6828aa99ba843400104489df32806150",
+    "resumed_acceptance.log": "5aa7cfb11c874f980b16dfaaa3a0120febe8f7db76e2391c89ceb62504292e23"
+  }
+}

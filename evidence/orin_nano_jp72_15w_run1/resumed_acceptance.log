@@ -1,0 +1,19 @@
++ /home/orinnano/Desktop/ORIN/orin_professor_receiver_e2e/.venv/bin/python edge_deployment/python/paper_rls_dfe.py --verify-golden edge_deployment/artifacts/paper_rls_dfe_golden.h5
+causal   : max |y| error 3.000e-15, max |e| error 3.000e-15, max |w| error 9.419e-16, prediction mismatches 0, SER 0.00000000
+noncausal: max |y| error 2.245e-15, max |e| error 2.245e-15, max |w| error 9.508e-16, prediction mismatches 0, SER 0.00000000
++ /home/orinnano/Desktop/ORIN/orin_professor_receiver_e2e/.venv/bin/python -m unittest -v edge_deployment/python/test_equalizers.py edge_deployment/python/test_passband_simulator.py baseband_deployment/python/test_evidence_tools.py
+test_batch_mmse_converges_on_short_channel (edge_deployment.python.test_equalizers.EqualizerTest.test_batch_mmse_converges_on_short_channel) ... ok
+test_paper_rls_converges_on_short_channel (edge_deployment.python.test_equalizers.EqualizerTest.test_paper_rls_converges_on_short_channel) ... ok
+test_identity_matched_filter_recovers_targets (edge_deployment.python.test_passband_simulator.PassbandSimulatorTest.test_identity_matched_filter_recovers_targets) ... ok
+test_measured_awgn_matches_requested_sample_snr (edge_deployment.python.test_passband_simulator.PassbandSimulatorTest.test_measured_awgn_matches_requested_sample_snr) ... ok
+test_scenario_is_paired_across_fs_and_snr (edge_deployment.python.test_passband_simulator.PassbandSimulatorTest.test_scenario_is_paired_across_fs_and_snr) ... ok
+test_trial_is_exactly_reproducible (edge_deployment.python.test_passband_simulator.PassbandSimulatorTest.test_trial_is_exactly_reproducible) ... ok
+test_archive_path_traversal_is_rejected (baseband_deployment.python.test_evidence_tools.EvidenceToolTest.test_archive_path_traversal_is_rejected) ... ok
+test_checksum_sidecar_must_name_archive (baseband_deployment.python.test_evidence_tools.EvidenceToolTest.test_checksum_sidecar_must_name_archive) ... ok
+test_manifest_detects_modified_file (baseband_deployment.python.test_evidence_tools.EvidenceToolTest.test_manifest_detects_modified_file) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.444s
+
+OK
+Professor acceptance summary: /home/orinnano/Desktop/ORIN/orin_professor_receiver_e2e/orin_runs/orin_nano_jp72_15w_run1/results/resumed_acceptance/professor_acceptance_summary.json

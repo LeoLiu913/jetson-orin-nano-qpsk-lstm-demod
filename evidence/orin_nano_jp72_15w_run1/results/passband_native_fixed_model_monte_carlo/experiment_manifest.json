@@ -1,0 +1,450 @@
+{
+  "schema_version": 1,
+  "rng": "numpy.random.default_rng (PCG64) with SeedSequence substreams",
+  "matlab_seed_compatibility": false,
+  "seed_rule": "base_seed + trial_index + 1",
+  "base_seed": 2026080400,
+  "paired_across_fs_and_snr": true,
+  "trial_scenarios": [
+    {
+      "trial_seed": 2026080401,
+      "sfo_ppm": 2.3901464552001315,
+      "timing_offset_symbols": 0.2530026128016209,
+      "channel_length": 6,
+      "channel_decay": 0.675,
+      "channel_taps": [
+        0.7411404224982276,
+        0.5002697851863037,
+        0.337682105000755,
+        0.22793542087550964,
+        0.153856409090969,
+        0.1038530761364041
+      ],
+      "symbol_ids_sha256": "c8fb02dd690e5f1ae580d0093aceb1a68e1f84e52928d38a82e5a0839f7c57df"
+    },
+    {
+      "trial_seed": 2026080402,
+      "sfo_ppm": 3.4305128809116816,
+      "timing_offset_symbols": 0.7917122770497907,
+      "channel_length": 5,
+      "channel_decay": 0.75,
+      "channel_taps": [
+        0.6808871858685721,
+        0.5106653894014291,
+        0.3829990420510718,
+        0.28724928153830387,
+        0.2154369611537279
+      ],
+      "symbol_ids_sha256": "de65ae70b584a05fd83981535e8d3b8a2b4c00c914e6e554333269dc18a10b61"
+    },
+    {
+      "trial_seed": 2026080403,
+      "sfo_ppm": 4.699946440485825,
+      "timing_offset_symbols": 0.27458853528228316,
+      "channel_length": 7,
+      "channel_decay": 0.6,
+      "channel_taps": [
+        0.8003136410050405,
+        0.48018818460302426,
+        0.28811291076181456,
+        0.17286774645708872,
+        0.10372064787425324,
+        0.06223238872455193,
+        0.03733943323473116
+      ],
+      "symbol_ids_sha256": "f68ba381d0c55343b12413d963021c7a5ee707b876281db8eea26cbb89f79f3c"
+    },
+    {
+      "trial_seed": 2026080404,
+      "sfo_ppm": 0.5452709350281293,
+      "timing_offset_symbols": 0.24839125063213255,
+      "channel_length": 3,
+      "channel_decay": 0.9,
+      "channel_taps": [
+        0.6367876887001745,
+        0.5731089198301571,
+        0.5157980278471413
+      ],
+      "symbol_ids_sha256": "ec02ae8c7a968d94f3c8343862ca60fcb1292f4e828376e8867771cacd6cabb7"
+    },
+    {
+      "trial_seed": 2026080405,
+      "sfo_ppm": 2.0609704462908,
+      "timing_offset_symbols": 0.7755953092223784,
+      "channel_length": 3,
+      "channel_decay": 0.9,
+      "channel_taps": [
+        0.6367876887001745,
+        0.5731089198301571,
+        0.5157980278471413
+      ],
+      "symbol_ids_sha256": "9d5dc31148f628167ee436880af0f63e5d48959afb2ae95e2d39a04c754a5538"
+    },
+    {
+      "trial_seed": 2026080406,
+      "sfo_ppm": 2.596822776880769,
+      "timing_offset_symbols": 0.3239487921021043,
+      "channel_length": 6,
+      "channel_decay": 0.675,
+      "channel_taps": [
+        0.7411404224982276,
+        0.5002697851863037,
+        0.337682105000755,
+        0.22793542087550964,
+        0.153856409090969,
+        0.1038530761364041
+      ],
+      "symbol_ids_sha256": "60fc466385ce27e75e1e9b21ffbbd2dd96b72e89d81fd69d445d6870f7fcf182"
+    },
+    {
+      "trial_seed": 2026080407,
+      "sfo_ppm": 3.7773669680709583,
+      "timing_offset_symbols": 0.6613627862051757,
+      "channel_length": 5,
+      "channel_decay": 0.75,
+      "channel_taps": [
+        0.6808871858685721,
+        0.5106653894014291,
+        0.3829990420510718,
+        0.28724928153830387,
+        0.2154369611537279
+      ],
+      "symbol_ids_sha256": "9e93b8f28340ee3cde2f7d2f46e23d9a4613a5cffe7bf9bb5ca6427fca1ad4c1"
+    },
+    {
+      "trial_seed": 2026080408,
+      "sfo_ppm": 1.3184497967359587,
+      "timing_offset_symbols": 0.2383922162541576,
+      "channel_length": 3,
+      "channel_decay": 0.9,
+      "channel_taps": [
+        0.6367876887001745,
+        0.5731089198301571,
+        0.5157980278471413
+      ],
+      "symbol_ids_sha256": "55d85ef6d6f3c7a586f838a9eb3a12fdbd3ec18bdb505e044d90acbe94551fb1"
+    },
+    {
+      "trial_seed": 2026080409,
+      "sfo_ppm": 2.5898871888442776,
+      "timing_offset_symbols": 0.6135455709253251,
+      "channel_length": 7,
+      "channel_decay": 0.6,
+      "channel_taps": [
+        0.8003136410050405,
+        0.48018818460302426,
+        0.28811291076181456,
+        0.17286774645708872,
+        0.10372064787425324,
+        0.06223238872455193,
+        0.03733943323473116
+      ],
+      "symbol_ids_sha256": "6c4d7e63f7aa8b077c3388b81c4b1d9429b1befb6cf2343ddd4b8e1d584b45a0"
+    },
+    {
+      "trial_seed": 2026080410,
+      "sfo_ppm": 2.3966340728698454,
+      "timing_offset_symbols": 0.007954539177949993,
+      "channel_length": 3,
+      "channel_decay": 0.9,
+      "channel_taps": [
+        0.6367876887001745,
+        0.5731089198301571,
+        0.5157980278471413
+      ],
+      "symbol_ids_sha256": "586430aef16337765cc254cd40326c5d5061d84d6d775cf02e1f63a809660ecd"
+    },
+    {
+      "trial_seed": 2026080411,
+      "sfo_ppm": 3.2350797372873603,
+      "timing_offset_symbols": 0.6138986702190656,
+      "channel_length": 3,
+      "channel_decay": 0.9,
+      "channel_taps": [
+        0.6367876887001745,
+        0.5731089198301571,
+        0.5157980278471413
+      ],
+      "symbol_ids_sha256": "fa36f0a7b653e43c095bbe59625018e1f17690df4263cf2fa9be49fb0b198a47"
+    },
+    {
+      "trial_seed": 2026080412,
+      "sfo_ppm": 1.3932558554625736,
+      "timing_offset_symbols": 0.178612089781662,
+      "channel_length": 3,
+      "channel_decay": 0.9,
+      "channel_taps": [
+        0.6367876887001745,
+        0.5731089198301571,
+        0.5157980278471413
+      ],
+      "symbol_ids_sha256": "cdf493466d917592924e48573a0ab82a6354e4bb8df2057994109e9ece972c46"
+    },
+    {
+      "trial_seed": 2026080413,
+      "sfo_ppm": 4.006539783311185,
+      "timing_offset_symbols": 0.09040267035407493,
+      "channel_length": 6,
+      "channel_decay": 0.675,
+      "channel_taps": [
+        0.7411404224982276,
+        0.5002697851863037,
+        0.337682105000755,
+        0.22793542087550964,
+        0.153856409090969,
+        0.1038530761364041
+      ],
+      "symbol_ids_sha256": "0a73fbd6c67d9aefb5795f6261d413b75dcd2e157cc6f096a8f9f8690b775ea2"
+    },
+    {
+      "trial_seed": 2026080414,
+      "sfo_ppm": 3.205132301640938,
+      "timing_offset_symbols": 0.16215706562718157,
+      "channel_length": 7,
+      "channel_decay": 0.6,
+      "channel_taps": [
+        0.8003136410050405,
+        0.48018818460302426,
+        0.28811291076181456,
+        0.17286774645708872,
+        0.10372064787425324,
+        0.06223238872455193,
+        0.03733943323473116
+      ],
+      "symbol_ids_sha256": "8c52b3348805f29ad268ff9e7cf5045b8f3686197399b5d6682fc24a3488967d"
+    },
+    {
+      "trial_seed": 2026080415,
+      "sfo_ppm": 2.7196662589424814,
+      "timing_offset_symbols": 0.382875887367784,
+      "channel_length": 4,
+      "channel_decay": 0.825,
+      "channel_taps": [
+        0.6376836263490628,
+        0.5260889917379767,
+        0.43402341818383083,
+        0.3580693200016605
+      ],
+      "symbol_ids_sha256": "ae9eef99c02cd944f39f6fd5dfe6317a66170ef720491ba6b598b1faca0a774c"
+    },
+    {
+      "trial_seed": 2026080416,
+      "sfo_ppm": 1.6743634527427442,
+      "timing_offset_symbols": 0.5016257587827496,
+      "channel_length": 3,
+      "channel_decay": 0.9,
+      "channel_taps": [
+        0.6367876887001745,
+        0.5731089198301571,
+        0.5157980278471413
+      ],
+      "symbol_ids_sha256": "c96b8ac9d49d4532c11093c4d0a9edfd54695178feee065c5205b8edec00d94e"
+    },
+    {
+      "trial_seed": 2026080417,
+      "sfo_ppm": 4.640591959646869,
+      "timing_offset_symbols": 0.3500286833441011,
+      "channel_length": 4,
+      "channel_decay": 0.825,
+      "channel_taps": [
+        0.6376836263490628,
+        0.5260889917379767,
+        0.43402341818383083,
+        0.3580693200016605
+      ],
+      "symbol_ids_sha256": "b73a66f47d49b7c8bc112bd392568606269855eb3f82ed22dfa0627359145afd"
+    },
+    {
+      "trial_seed": 2026080418,
+      "sfo_ppm": 3.7981154781410127,
+      "timing_offset_symbols": 0.4684055747872009,
+      "channel_length": 6,
+      "channel_decay": 0.675,
+      "channel_taps": [
+        0.7411404224982276,
+        0.5002697851863037,
+        0.337682105000755,
+        0.22793542087550964,
+        0.153856409090969,
+        0.1038530761364041
+      ],
+      "symbol_ids_sha256": "afe5980425ce8d40c28e2c648e1740ac86f2ca22f8d058ece526bd5d420823fb"
+    },
+    {
+      "trial_seed": 2026080419,
+      "sfo_ppm": 2.766187106128977,
+      "timing_offset_symbols": 0.1033263621252015,
+      "channel_length": 4,
+      "channel_decay": 0.825,
+      "channel_taps": [
+        0.6376836263490628,
+        0.5260889917379767,
+        0.43402341818383083,
+        0.3580693200016605
+      ],
+      "symbol_ids_sha256": "9858dd2ebfd97c43600ca661071a9139f39c042ee72df2c5232d2a856e15c578"
+    },
+    {
+      "trial_seed": 2026080420,
+      "sfo_ppm": 1.9669796817529506,
+      "timing_offset_symbols": 0.12006852677886642,
+      "channel_length": 4,
+      "channel_decay": 0.825,
+      "channel_taps": [
+        0.6376836263490628,
+        0.5260889917379767,
+        0.43402341818383083,
+        0.3580693200016605
+      ],
+      "symbol_ids_sha256": "f1cf865e2586077844a1ef28959504b09fd59e1ffc2619fad3dd689ce5bc4395"
+    },
+    {
+      "trial_seed": 2026080421,
+      "sfo_ppm": 4.0768930592300325,
+      "timing_offset_symbols": 0.6804924978144213,
+      "channel_length": 3,
+      "channel_decay": 0.9,
+      "channel_taps": [
+        0.6367876887001745,
+        0.5731089198301571,
+        0.5157980278471413
+      ],
+      "symbol_ids_sha256": "c38f7abbaabc3209018c52418cde95c86ca0f91e5aafdae967020590476750ea"
+    },
+    {
+      "trial_seed": 2026080422,
+      "sfo_ppm": 1.5539133195968013,
+      "timing_offset_symbols": 0.45726030660293393,
+      "channel_length": 4,
+      "channel_decay": 0.825,
+      "channel_taps": [
+        0.6376836263490628,
+        0.5260889917379767,
+        0.43402341818383083,
+        0.3580693200016605
+      ],
+      "symbol_ids_sha256": "f204cf8d0ecfa2bf33bfdbbda297322571abcac4617fbc165189a82d98a0e72a"
+    },
+    {
+      "trial_seed": 2026080423,
+      "sfo_ppm": 4.879416632430506,
+      "timing_offset_symbols": 0.17584530602409335,
+      "channel_length": 3,
+      "channel_decay": 0.9,
+      "channel_taps": [
+        0.6367876887001745,
+        0.5731089198301571,
+        0.5157980278471413
+      ],
+      "symbol_ids_sha256": "a4d6a7c7d6eb18de791cccf36cc645790a0dae77f0aa9f9caccc7be234f649bf"
+    },
+    {
+      "trial_seed": 2026080424,
+      "sfo_ppm": 3.752270255786402,
+      "timing_offset_symbols": 0.585142251084299,
+      "channel_length": 5,
+      "channel_decay": 0.75,
+      "channel_taps": [
+        0.6808871858685721,
+        0.5106653894014291,
+        0.3829990420510718,
+        0.28724928153830387,
+        0.2154369611537279
+      ],
+      "symbol_ids_sha256": "819f38b214648367c62d420d63a86f4771a3ddd4590a388839acdd1c32fed59e"
+    },
+    {
+      "trial_seed": 2026080425,
+      "sfo_ppm": 4.150779125303713,
+      "timing_offset_symbols": 0.35540989117027977,
+      "channel_length": 7,
+      "channel_decay": 0.6,
+      "channel_taps": [
+        0.8003136410050405,
+        0.48018818460302426,
+        0.28811291076181456,
+        0.17286774645708872,
+        0.10372064787425324,
+        0.06223238872455193,
+        0.03733943323473116
+      ],
+      "symbol_ids_sha256": "0a7cacd6b84b51a0b0fcf9711249d2af28c4c4e5a5dd360276f0e68869542466"
+    },
+    {
+      "trial_seed": 2026080426,
+      "sfo_ppm": 2.1481848912624453,
+      "timing_offset_symbols": 0.11641905045249895,
+      "channel_length": 4,
+      "channel_decay": 0.825,
+      "channel_taps": [
+        0.6376836263490628,
+        0.5260889917379767,
+        0.43402341818383083,
+        0.3580693200016605
+      ],
+      "symbol_ids_sha256": "50df122305926c47a5a4fc648e17882479767f59f303119c3ab96efeaa4f9142"
+    },
+    {
+      "trial_seed": 2026080427,
+      "sfo_ppm": 0.6179824092229075,
+      "timing_offset_symbols": 0.5988425386270724,
+      "channel_length": 7,
+      "channel_decay": 0.6,
+      "channel_taps": [
+        0.8003136410050405,
+        0.48018818460302426,
+        0.28811291076181456,
+        0.17286774645708872,
+        0.10372064787425324,
+        0.06223238872455193,
+        0.03733943323473116
+      ],
+      "symbol_ids_sha256": "bf868ba55aeea579bfe532820db7183772e87a27c81b62017e5f2d448297a467"
+    },
+    {
+      "trial_seed": 2026080428,
+      "sfo_ppm": 0.8595088947979906,
+      "timing_offset_symbols": 0.4970447508900231,
+      "channel_length": 4,
+      "channel_decay": 0.825,
+      "channel_taps": [
+        0.6376836263490628,
+        0.5260889917379767,
+        0.43402341818383083,
+        0.3580693200016605
+      ],
+      "symbol_ids_sha256": "fe799262ccbbf8001ebd9007697c0d35f4accb5c330e54b8cee20b0e4302c089"
+    },
+    {
+      "trial_seed": 2026080429,
+      "sfo_ppm": 3.6069050685786443,
+      "timing_offset_symbols": 0.30548170106745504,
+      "channel_length": 5,
+      "channel_decay": 0.75,
+      "channel_taps": [
+        0.6808871858685721,
+        0.5106653894014291,
+        0.3829990420510718,
+        0.28724928153830387,
+        0.2154369611537279
+      ],
+      "symbol_ids_sha256": "e8d459cf5bd710879ba98ca3bc61d18bcebbfb3009600b62fdb1a2373a78c59e"
+    },
+    {
+      "trial_seed": 2026080430,
+      "sfo_ppm": 3.502078318355321,
+      "timing_offset_symbols": 0.10956963377274934,
+      "channel_length": 6,
+      "channel_decay": 0.675,
+      "channel_taps": [
+        0.7411404224982276,
+        0.5002697851863037,
+        0.337682105000755,
+        0.22793542087550964,
+        0.153856409090969,
+        0.1038530761364041
+      ],
+      "symbol_ids_sha256": "0cf0014a93d353c62a93b8da426b986c18f4d7cccb974346898d3064d9456b83"
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+[0;93m2026-08-06 16:02:01.426726418 [W:onnxruntime:Default, device_discovery.cc:211 DiscoverDevicesForPlatform] GPU device discovery failed: device_discovery.cc:91 ReadFileContents Failed to open file: "/sys/class/drm/card1/device/vendor"[m
+[0;93m2026-08-06 16:09:29.637580859 [W:onnxruntime:Default, tensorrt_execution_provider.h:92 log] [2026-08-06 08:09:29 WARNING] Environment variable NVIDIA_TF32_OVERRIDE=0 but BuilderFlag::kTF32 is set. Disabling TF32.[m
+[0;93m2026-08-06 16:09:32.303022939 [W:onnxruntime:Default, tensorrt_execution_provider.h:92 log] [2026-08-06 08:09:32 WARNING] Environment variable NVIDIA_TF32_OVERRIDE=0 but BuilderFlag::kTF32 is set. Disabling TF32.[m
+[0;93m2026-08-06 16:11:36.264428302 [W:onnxruntime:Default, tensorrt_execution_provider.h:92 log] [2026-08-06 08:11:36 WARNING] Environment variable NVIDIA_TF32_OVERRIDE=0 but BuilderFlag::kTF32 is set. Disabling TF32.[m
+[0;93m2026-08-06 16:11:39.342312256 [W:onnxruntime:Default, tensorrt_execution_provider.h:92 log] [2026-08-06 08:11:39 WARNING] Environment variable NVIDIA_TF32_OVERRIDE=0 but BuilderFlag::kTF32 is set. Disabling TF32.[m
+[0;93m2026-08-06 16:13:50.319671275 [W:onnxruntime:Default, tensorrt_execution_provider.h:92 log] [2026-08-06 08:13:50 WARNING] Environment variable NVIDIA_TF32_OVERRIDE=0 but BuilderFlag::kTF32 is set. Disabling TF32.[m
+[0;93m2026-08-06 16:13:54.187016200 [W:onnxruntime:Default, tensorrt_execution_provider.h:92 log] [2026-08-06 08:13:54 WARNING] Environment variable NVIDIA_TF32_OVERRIDE=0 but BuilderFlag::kTF32 is set. Disabling TF32.[m
+[0;93m2026-08-06 16:16:01.779364627 [W:onnxruntime:Default, tensorrt_execution_provider.h:92 log] [2026-08-06 08:16:01 WARNING] Environment variable NVIDIA_TF32_OVERRIDE=0 but BuilderFlag::kTF32 is set. Disabling TF32.[m
+[0;93m2026-08-06 16:16:05.873597240 [W:onnxruntime:Default, tensorrt_execution_provider.h:92 log] [2026-08-06 08:16:05 WARNING] Environment variable NVIDIA_TF32_OVERRIDE=0 but BuilderFlag::kTF32 is set. Disabling TF32.[m
+CPUExecutionProvider        passband_fs10k_h32     median 20.8259 ms, 600216 sym/s, mismatch 0
+CPUExecutionProvider        passband_fs20k_h32     median 23.1595 ms, 539736 sym/s, mismatch 0
+CPUExecutionProvider        passband_fs40k_h32     median 26.3366 ms, 474625 sym/s, mismatch 0
+CPUExecutionProvider        baseband_8sps_h32      median 0.9124 ms, 558949 sym/s, mismatch 0
+CUDAExecutionProvider       passband_fs10k_h32     median 230.8318 ms, 54152 sym/s, mismatch 0
+CUDAExecutionProvider       passband_fs20k_h32     median 232.5918 ms, 53742 sym/s, mismatch 0
+CUDAExecutionProvider       passband_fs40k_h32     median 235.1526 ms, 53157 sym/s, mismatch 0
+CUDAExecutionProvider       baseband_8sps_h32      median 10.5638 ms, 48278 sym/s, mismatch 0
+TensorrtExecutionProvider   passband_fs10k_h32     median 202.8241 ms, 61630 sym/s, mismatch 0
+TensorrtExecutionProvider   passband_fs20k_h32     median 203.5453 ms, 61411 sym/s, mismatch 0
+TensorrtExecutionProvider   passband_fs40k_h32     median 207.0835 ms, 60362 sym/s, mismatch 0
+TensorrtExecutionProvider   baseband_8sps_h32      median 7.3247 ms, 69628 sym/s, mismatch 0
+Wrote: orin_runs/orin_nano_jp72_15w_run1/results/provider_benchmark_no_tf32.json

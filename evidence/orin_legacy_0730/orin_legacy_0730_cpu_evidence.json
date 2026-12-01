@@ -1,0 +1,107 @@
+{
+  "schema_version": 1,
+  "created_utc": "2026-08-05T03:46:38.964075+00:00",
+  "evidence_role": "historical Orin CPU feature-level validation",
+  "legacy_root": "baseband_deployment/dist/orin_dual_input_validation_0730",
+  "host": {
+    "platform": "Linux-6.8.12-1021-tegra-aarch64-with-glibc2.39",
+    "machine": "aarch64",
+    "python": "3.12.3 (main, Jun 19 2026, 12:46:00) [GCC 13.3.0]",
+    "onnxruntime": "1.28.0",
+    "available_providers": [
+      "AzureExecutionProvider",
+      "CPUExecutionProvider"
+    ]
+  },
+  "benchmark_protocol": {
+    "providers": [
+      "CPUExecutionProvider"
+    ],
+    "warmup": 50,
+    "iterations": 500
+  },
+  "correctness": {
+    "host_is_aarch64": true,
+    "passband_63_stages_complete": true,
+    "passband_onnx_zero_mismatch": true,
+    "passband_comparison_zero_deterministic_mismatch": true,
+    "baseband_21_stages_complete": true,
+    "baseband_zero_matlab_reference_mismatch": true,
+    "provider_predictions_zero_mismatch": true
+  },
+  "all_historical_correctness_gates_passed": true,
+  "passband": {
+    "stages": 63,
+    "symbols": 787500,
+    "maximum_probability_abs_error": 2.384185791015625e-07,
+    "maximum_rls_ser_delta_vs_matlab": 0.0050476190476190785
+  },
+  "baseband": {
+    "stages": 21,
+    "evaluated_symbols": 64512,
+    "domain": "complex_baseband_post_rx_matched_filter"
+  },
+  "cpu_timing": [
+    {
+      "model": "passband_fs10k_h32",
+      "provider": "CPUExecutionProvider",
+      "median_ms": 24.139397500221094,
+      "p95_ms": 38.89605979961743,
+      "symbols_per_second_median": 517825.6830927745,
+      "latency_to_airtime_ratio": 0.0009655759000088437,
+      "prediction_mismatches_vs_matlab": 0
+    },
+    {
+      "model": "passband_fs20k_h32",
+      "provider": "CPUExecutionProvider",
+      "median_ms": 27.488075499604747,
+      "p95_ms": 39.154207000001406,
+      "symbols_per_second_median": 454742.63922840793,
+      "latency_to_airtime_ratio": 0.00109952301998419,
+      "prediction_mismatches_vs_matlab": 0
+    },
+    {
+      "model": "passband_fs40k_h32",
+      "provider": "CPUExecutionProvider",
+      "median_ms": 29.17612100009137,
+      "p95_ms": 41.736154950240234,
+      "symbols_per_second_median": 428432.55277015246,
+      "latency_to_airtime_ratio": 0.0011670448400036549,
+      "prediction_mismatches_vs_matlab": 0
+    },
+    {
+      "model": "baseband_8sps_h32",
+      "provider": "CPUExecutionProvider",
+      "median_ms": 0.9349160000056145,
+      "p95_ms": 1.0720714000854052,
+      "symbols_per_second_median": 545503.5532571239,
+      "latency_to_airtime_ratio": 3.519683764727019,
+      "prediction_mismatches_vs_matlab": 0
+    }
+  ],
+  "source_manifest": {
+    "manifest": "baseband_deployment/dist/orin_dual_input_validation_0730/MANIFEST.sha256",
+    "manifest_sha256": "2072c78888811bbf4b1fd58ca1305e2b2b78dbcac8db98dd181acd62b7485353",
+    "checked_files": 147,
+    "missing_files": [],
+    "hash_mismatches": [
+      "baseband_deployment/artifacts/orin_h32_comparison/python_results/summary.json",
+      "edge_deployment/artifacts/passband_all_snr_results.csv",
+      "edge_deployment/artifacts/passband_all_snr_results.json",
+      "edge_deployment/artifacts/passband_h32_comparison/Fs10k_Causal_comparison.csv",
+      "edge_deployment/artifacts/passband_h32_comparison/Fs20k_Causal_comparison.csv",
+      "edge_deployment/artifacts/passband_h32_comparison/Fs40k_Causal_comparison.csv",
+      "edge_deployment/artifacts/passband_h32_comparison/all_models_comparison.csv",
+      "edge_deployment/artifacts/passband_h32_comparison/summary.json"
+    ],
+    "ok": false
+  },
+  "clean_reproducible_bundle": false,
+  "limitations": [
+    "This is the returned feature-level 0730 bundle, not the raw-sample professor receiver bundle.",
+    "Baseband starts after MATLAB preprocessing/matched filtering and does not prove receiver preprocessing on Orin.",
+    "Only CPUExecutionProvider was available; CUDA and TensorRT were not measured.",
+    "The sweeps use archived realizations rather than 30 independent trials per condition.",
+    "The working directory contains virtual environments and generated outputs; eight manifest-listed result files changed after the original manifest was created."
+  ]
+}

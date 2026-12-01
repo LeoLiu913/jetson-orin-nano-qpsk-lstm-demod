@@ -1,0 +1,3 @@
+HOST-ONLY REFERENCE DATA (PC x86 / RTX 3090, 2026-08-12)
+INT8 quantization, sustained stream-drop matrix, and 3-group 30-model baseband retraining
+were executed on the workstation PC, NOT on Jetson Orin Nano hardware.
