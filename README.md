@@ -189,22 +189,6 @@ python3 python/generate_orin_formal_figures.py \
 
 ---
 
-## 7. Related Publication & Companion Hardware Track
+## 7. Companion Hardware Track
 
-- **Companion FPGA RTL Implementation**: [`LeoLiu913/folded-cifg-lstm-fpga-rtl`](https://github.com/LeoLiu913/folded-cifg-lstm-fpga-rtl) — Translates the complex-baseband QPSK neural receiver into a deterministic SystemVerilog AXI4-Stream pipeline (`stage5` portable fixed-point NCO + 257-tap SRRC + causal AGC + `A2` overlapped folded CIFG-LSTM IP) verified bit-accurate on a Xilinx Zynq-7020 ZedBoard.
-
-If you reference the end-to-end LSTM QPSK demodulation formulation or baseline comparisons in academic work, please cite:
-
-```bibtex
-@article{liu2026qpsk_lstm_demod,
-  author  = {Liu, G.-L. and Shih, C.-Y. and Lin, C. Y.},
-  title   = {End-to-End Deep Learning Quadrature Phase Shift Keying Demodulation with Channel and Receiver Impairments},
-  journal = {Advances in Space Research},
-  volume  = {78},
-  number  = {4},
-  pages   = {3655--3672},
-  year    = {2026},
-  doi     = {10.1016/j.asr.2026.05.094},
-  url     = {https://www.sciencedirect.com/science/article/pii/S0273117726007659}
-}
-```
+**Companion FPGA RTL Implementation**: [`LeoLiu913/folded-cifg-lstm-fpga-rtl`](https://github.com/LeoLiu913/folded-cifg-lstm-fpga-rtl) — Translates the complex-baseband QPSK neural receiver into a deterministic SystemVerilog AXI4-Stream pipeline (`stage5` portable fixed-point NCO + 257-tap SRRC + causal AGC + `A2` overlapped folded CIFG-LSTM IP) verified bit-accurate on a Xilinx Zynq-7020 ZedBoard.
